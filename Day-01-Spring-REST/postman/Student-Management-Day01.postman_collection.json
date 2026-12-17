@@ -1,0 +1,133 @@
+{
+    "info": {
+        "description": "Wipro TalentNext Day 01: CRUD endpoints for the Student Management REST API. Run requests in order: the POST creates student 3, PUT updates it, DELETE removes it.",
+        "name": "Student Management - Day 01 Spring REST",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "GET all students",
+            "request": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "students"
+                    ],
+                    "raw": "{{baseUrl}}/students"
+                }
+            }
+        },
+        {
+            "name": "GET student by id",
+            "request": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "students",
+                        "1"
+                    ],
+                    "raw": "{{baseUrl}}/students/1"
+                }
+            }
+        },
+        {
+            "name": "POST create student",
+            "request": {
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"studentId\": 3,\n  \"studentName\": \"Rahul Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 85.0\n}"
+                },
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "method": "POST",
+                "url": {
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "students"
+                    ],
+                    "raw": "{{baseUrl}}/students"
+                }
+            }
+        },
+        {
+            "name": "PUT update student",
+            "request": {
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"studentId\": 3,\n  \"studentName\": \"Rahul Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 91.0\n}"
+                },
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "method": "PUT",
+                "url": {
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "students",
+                        "3"
+                    ],
+                    "raw": "{{baseUrl}}/students/3"
+                }
+            }
+        },
+        {
+            "name": "DELETE student",
+            "request": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "students",
+                        "3"
+                    ],
+                    "raw": "{{baseUrl}}/students/3"
+                }
+            }
+        },
+        {
+            "name": "GET deleted student (expect 404)",
+            "request": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "students",
+                        "3"
+                    ],
+                    "raw": "{{baseUrl}}/students/3"
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080"
+        }
+    ]
+}

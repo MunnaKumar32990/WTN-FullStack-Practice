@@ -1,0 +1,17 @@
+# WTN FullStack Practice
+
+Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
+
+## Structure
+
+| Day | Topic | Status |
+| --- | --- | --- |
+| Day-01 | [Spring REST API Fundamentals](Day-01-Spring-REST/README.md) | Completed |
+| Day-02 | Spring Data JPA and Database Connectivity | Planned |
+| Day-03 | Spring Data JPA Advanced Operations | Planned |
+| Day-04 | Exception Handling and REST API Validation | Planned |
+| Day-05 | Spring Testing and Mocking | Planned |
+
+Each day's folder contains the source code, a README with run instructions and
+expected output, Postman requests where applicable, and a `screenshots/`
+folder for execution evidence.

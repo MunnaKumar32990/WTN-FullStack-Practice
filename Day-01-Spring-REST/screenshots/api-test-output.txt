@@ -1,0 +1,77 @@
+Day 01 - Spring REST API Fundamentals
+Live API test output (application run locally, requests in Postman order)
+Base URL in Postman/curl examples: http://localhost:8080
+
+### GET /students
+Status: 200
+[
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 2,
+    "studentName": "Ananya Sharma",
+    "department": "ECE",
+    "email": "ananya@example.com",
+    "marks": 88.0
+  }
+]
+
+### GET /students/1
+Status: 200
+{
+  "studentId": 1,
+  "studentName": "Munna Kumar",
+  "department": "CSE",
+  "email": "munna@example.com",
+  "marks": 92.5
+}
+
+### POST /students
+Request body: {"studentId": 3, "studentName": "Rahul Verma", "department": "CSE", "email": "rahul@example.com", "marks": 85.0}
+Status: 201
+Location: http://127.0.0.1:18081/students/3
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 85.0
+}
+
+### GET /students/3
+Status: 200
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 85.0
+}
+
+### PUT /students/3
+Request body: {"studentId": 3, "studentName": "Rahul Verma", "department": "CSE", "email": "rahul@example.com", "marks": 91.0}
+Status: 200
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 91.0
+}
+
+### DELETE /students/3
+Status: 204
+(no response body)
+
+### GET /students/3 (after delete)
+Status: 404
+(no response body)
+
+### GET /students/999 (not found)
+Status: 404
+(no response body)
