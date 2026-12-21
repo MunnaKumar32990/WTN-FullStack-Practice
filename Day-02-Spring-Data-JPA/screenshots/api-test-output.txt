@@ -1,0 +1,123 @@
+Day 02 - Spring Data JPA and Database Connectivity
+Live API test output (requests in Postman order)
+Application configured for MySQL database studentdb; this verification run used H2 in MySQL compatibility mode because no MySQL server is available in this environment.
+Base URL in Postman/curl examples: http://localhost:8080
+
+### GET /students  [findAll()]
+Status: 200
+[
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 2,
+    "studentName": "Ananya Sharma",
+    "department": "ECE",
+    "email": "ananya@example.com",
+    "marks": 88.0
+  }
+]
+
+### POST /students  [save()]
+Request body: {"studentName": "Rahul Verma", "department": "CSE", "email": "rahul@example.com", "marks": 91.0}
+Status: 201
+Location: http://localhost:8080/students/3
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 91.0
+}
+
+### GET /students/department/CSE  [findByDepartment("CSE")]
+Status: 200
+[
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 3,
+    "studentName": "Rahul Verma",
+    "department": "CSE",
+    "email": "rahul@example.com",
+    "marks": 91.0
+  }
+]
+
+### GET /students/name/Munna%20Kumar  [findByStudentName("Munna Kumar")]
+Status: 200
+[
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  }
+]
+
+### GET /students/marks/90  [findByMarksGreaterThan(90)]
+Status: 200
+[
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 3,
+    "studentName": "Rahul Verma",
+    "department": "CSE",
+    "email": "rahul@example.com",
+    "marks": 91.0
+  }
+]
+
+### PUT /students/3  [findById() + save()]
+Request body: {"studentName": "Rahul Verma", "department": "CSE", "email": "rahul@example.com", "marks": 95.0}
+Status: 200
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 95.0
+}
+
+### DELETE /students/3  [deleteById(3)]
+Status: 204
+(no response body)
+
+### GET /students/3 (after delete)
+Status: 404
+(no response body)
+
+### Verify records (SELECT * FROM students equivalent: GET /students)
+Status: 200
+[
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 2,
+    "studentName": "Ananya Sharma",
+    "department": "ECE",
+    "email": "ananya@example.com",
+    "marks": 88.0
+  }
+]

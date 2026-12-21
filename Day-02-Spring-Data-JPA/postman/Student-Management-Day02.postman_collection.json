@@ -1,0 +1,170 @@
+{
+  "info": {
+    "name": "Student Management - Day 02 Spring Data JPA",
+    "description": "Wipro TalentNext Day 02: JPA/MySQL CRUD (save, findAll, findById, deleteById) and custom finders findByDepartment, findByStudentName, findByMarksGreaterThan. Records persist in MySQL studentdb.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET all students (findAll)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST create student (save)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 91.0\n}"
+        }
+      }
+    },
+    {
+      "name": "GET students by department (findByDepartment)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/department/CSE",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "department",
+            "CSE"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET students by name (findByStudentName)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/name/Munna%20Kumar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "name",
+            "Munna%20Kumar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET marks greater than 90 (findByMarksGreaterThan)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/marks/90",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "marks",
+            "90"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "3"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 95.0\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE student (deleteById)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET deleted student (expect 404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "3"
+          ]
+        }
+      }
+    }
+  ]
+}
