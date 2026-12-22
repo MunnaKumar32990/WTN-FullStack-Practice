@@ -1,9 +1,6 @@
 -- Day 03: Spring Data JPA Advanced Operations
 -- Schema created by Hibernate (ddl-auto=update) for the relationships,
--- plus verification queries. The application creates studentdb
--- automatically; for a clean demo after Day 02, drop the old database
--- first so the Day 02 text column does not linger:
---   DROP DATABASE IF EXISTS studentdb;
+-- plus verification queries. 
 
 CREATE DATABASE IF NOT EXISTS studentdb;
 USE studentdb;
