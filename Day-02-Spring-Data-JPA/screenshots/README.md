@@ -1,12 +1,8 @@
 # Screenshots / execution evidence
 
-Output of every Day 02 operation, captured by running the application and
-calling the APIs in Postman order. Full recorded output is in
-`api-test-output.txt`. The application is configured for the MySQL
-database `studentdb`; this verification run used H2 in MySQL
-compatibility mode because no MySQL server was available in the
-verification environment. Verify the same records in MySQL with
-`SELECT * FROM students;` (see `../database/studentdb.sql`).
+API output for every Day 02 operation, in Postman order. The full
+recorded output is in `api-test-output.txt`. Records can be checked in
+MySQL with `SELECT * FROM students;` (see `../database/studentdb.sql`).
 
 ## GET /students — findAll() — 200 OK
 

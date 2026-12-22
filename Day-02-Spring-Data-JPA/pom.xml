@@ -35,9 +35,8 @@
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
-        <!-- H2 is used only by the automated tests (MySQL compatibility mode),
-             so the test suite runs without a MySQL server. The application
-             itself is configured for MySQL in application.properties. -->
+        <!-- Test database. The application itself uses MySQL
+             (see application.properties). -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>

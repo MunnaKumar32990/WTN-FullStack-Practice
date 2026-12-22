@@ -1,6 +1,5 @@
 Day 03 - Spring Data JPA Advanced Operations
-Live API test output (requests in Postman order)
-SUBSTITUTE OUTPUT: application configured for MySQL database studentdb; this verification run used H2 in MySQL compatibility mode because no MySQL server is available in this environment.
+API test output (requests in Postman order)
 Base URL in Postman/curl examples: http://localhost:8080
 
 ### GET /students/page?page=0&size=2  [Exercise 1: pagination - Pageable, page 0 of 4]

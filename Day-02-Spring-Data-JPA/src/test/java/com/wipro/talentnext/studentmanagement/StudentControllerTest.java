@@ -23,8 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * End-to-end tests for the JPA-backed REST endpoints, including the
- * three custom-finder search endpoints. Runs against H2 in MySQL
- * compatibility mode; the application itself targets MySQL.
+ * three custom-finder search endpoints.
  */
 @SpringBootTest
 @AutoConfigureMockMvc

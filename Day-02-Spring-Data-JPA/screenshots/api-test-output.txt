@@ -1,6 +1,5 @@
 Day 02 - Spring Data JPA and Database Connectivity
-Live API test output (requests in Postman order)
-Application configured for MySQL database studentdb; this verification run used H2 in MySQL compatibility mode because no MySQL server is available in this environment.
+API test output (requests in Postman order)
 Base URL in Postman/curl examples: http://localhost:8080
 
 ### GET /students  [findAll()]

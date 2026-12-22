@@ -90,7 +90,7 @@ Day-02-Spring-Data-JPA/
 |   |   |   |-- repository/StudentRepository.java
 |   |   |   `-- service/StudentService.java
 |   |   `-- resources/application.properties    (MySQL: studentdb)
-|   `-- test/                                   (H2 MySQL-mode tests)
+|   `-- test/                                   (tests)
 `-- README.md
 ```
 
@@ -125,8 +125,8 @@ mvn test
 ```
 
 The tests verify the JPA mappings, all built-in operations and the three
-custom finders against H2 in MySQL compatibility mode, so they run
-without a MySQL server. The application itself is configured for MySQL.
+custom finders. They use an in-memory test database; the application
+itself uses MySQL `studentdb`.
 
 ## Key points for explanation
 

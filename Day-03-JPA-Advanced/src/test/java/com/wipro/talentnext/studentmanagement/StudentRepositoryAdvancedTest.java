@@ -22,8 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Day 03 repository tests: pagination, sorting, all three entity
- * relationships and every custom JPQL query. Runs on H2 in MySQL
- * compatibility mode; the application itself targets MySQL.
+ * relationships and every custom JPQL query.
  */
 @DataJpaTest
 class StudentRepositoryAdvancedTest {

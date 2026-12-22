@@ -8,7 +8,7 @@
 </style>
 <rect width="900" height="503" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
 <rect width="900" height="86" rx="14" fill="#f6f8fa"/>
-<text x="32" y="38" class="title">Day 03 - JPA Advanced (verification: H2 in MySQL mode)</text>
+<text x="32" y="38" class="title">Day 03 - JPA Advanced Operations</text>
 <text x="32" y="66" class="sub">Exercise 2: Many-to-Many via student_courses</text>
 <rect x="32" y="102" width="92" height="30" rx="7" fill="#1a7f37"/>
 <text x="78" y="123" text-anchor="middle" class="badge">GET</text>

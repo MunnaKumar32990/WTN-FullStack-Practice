@@ -15,8 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * JPA repository tests: the built-in JpaRepository operations from
  * Exercise 1 (save, findAll, findById, deleteById) and the custom
- * derived queries from Exercise 2. Runs on H2 in MySQL compatibility
- * mode (see src/test/resources/application.properties).
+ * derived queries from Exercise 2.
  */
 @DataJpaTest
 class StudentRepositoryTest {

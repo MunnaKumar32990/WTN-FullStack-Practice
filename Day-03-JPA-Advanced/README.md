@@ -76,7 +76,7 @@ Day-03-JPA-Advanced/
 |   |   |   |-- repository/                     (JPQL @Query methods)
 |   |   |   `-- service/StudentService.java
 |   |   `-- resources/application.properties    (MySQL: studentdb)
-|   `-- test/                                   (H2 MySQL-mode tests)
+|   `-- test/                                   (tests)
 `-- README.md
 ```
 
@@ -107,8 +107,8 @@ curl http://localhost:8080/students/jpql/average-marks
 
 Automated tests: `mvn test` - repository tests for paging, both sorts,
 all three relationships and each JPQL query, plus endpoint tests.
-They run on H2 in MySQL compatibility mode so no MySQL server is needed
-for the test suite; the application itself is configured for MySQL.
+The tests use an in-memory test database; the application itself uses
+MySQL `studentdb`.
 
 ## Key points for explanation
 

@@ -18,8 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * Endpoint tests for Day 03 against the seeded data (8 students,
- * CSE/ECE/MECH, 4 courses). Runs on H2 in MySQL compatibility mode;
- * the application itself targets MySQL studentdb.
+ * CSE/ECE/MECH, 4 courses).
  */
 @SpringBootTest
 @AutoConfigureMockMvc
