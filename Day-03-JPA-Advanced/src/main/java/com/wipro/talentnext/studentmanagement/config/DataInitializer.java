@@ -13,12 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/**
- * Seeds departments, courses and 8 students (with addresses and course
- * enrolments) the first time the application runs against an empty
- * students table, so pagination, sorting, relationships and JPQL can
- * all be demonstrated immediately. Existing data is never overwritten.
- */
+
 @Component
 public class DataInitializer implements CommandLineRunner {
 
