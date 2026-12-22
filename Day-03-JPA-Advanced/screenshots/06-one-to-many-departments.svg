@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="959" viewBox="0 0 900 959">
+<style>
+  .title { font: 600 26px -apple-system, Segoe UI, sans-serif; fill: #1f2328; }
+  .sub { font: 16px -apple-system, Segoe UI, sans-serif; fill: #59636e; }
+  .mono { font: 17px ui-monospace, Consolas, monospace; fill: #1f2328; white-space: pre; }
+  .badge { font: 700 16px -apple-system, Segoe UI, sans-serif; fill: #ffffff; }
+  .status { font: 600 17px -apple-system, Segoe UI, sans-serif; fill: #1a7f37; }
+</style>
+<rect width="900" height="959" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<rect width="900" height="86" rx="14" fill="#f6f8fa"/>
+<text x="32" y="38" class="title">Day 03 - JPA Advanced (verification: H2 in MySQL mode)</text>
+<text x="32" y="66" class="sub">Exercise 2: Department One-to-Many students</text>
+<rect x="32" y="102" width="92" height="30" rx="7" fill="#1a7f37"/>
+<text x="78" y="123" text-anchor="middle" class="badge">GET</text>
+<text x="140" y="124" class="mono" xml:space="preserve">http://localhost:8080/departments</text>
+<text x="868" y="124" text-anchor="end" class="status">200 OK</text>
+<text x="48" y="165" class="mono" xml:space="preserve">[</text>
+<text x="48" y="189" class="mono" xml:space="preserve">  {</text>
+<text x="48" y="213" class="mono" xml:space="preserve">    &quot;departmentId&quot;: 1,</text>
+<text x="48" y="237" class="mono" xml:space="preserve">    &quot;departmentName&quot;: &quot;CSE&quot;,</text>
+<text x="48" y="261" class="mono" xml:space="preserve">    &quot;studentCount&quot;: 4,</text>
+<text x="48" y="285" class="mono" xml:space="preserve">    &quot;students&quot;: [</text>
+<text x="48" y="309" class="mono" xml:space="preserve">      &quot;Divya Rao&quot;,</text>
+<text x="48" y="333" class="mono" xml:space="preserve">      &quot;Munna Kumar&quot;,</text>
+<text x="48" y="357" class="mono" xml:space="preserve">      &quot;Priya Nair&quot;,</text>
+<text x="48" y="381" class="mono" xml:space="preserve">      &quot;Rahul Verma&quot;</text>
+<text x="48" y="405" class="mono" xml:space="preserve">    ]</text>
+<text x="48" y="429" class="mono" xml:space="preserve">  },</text>
+<text x="48" y="453" class="mono" xml:space="preserve">  {</text>
+<text x="48" y="477" class="mono" xml:space="preserve">    &quot;departmentId&quot;: 2,</text>
+<text x="48" y="501" class="mono" xml:space="preserve">    &quot;departmentName&quot;: &quot;ECE&quot;,</text>
+<text x="48" y="525" class="mono" xml:space="preserve">    &quot;studentCount&quot;: 2,</text>
+<text x="48" y="549" class="mono" xml:space="preserve">    &quot;students&quot;: [</text>
+<text x="48" y="573" class="mono" xml:space="preserve">      &quot;Ananya Sharma&quot;,</text>
+<text x="48" y="597" class="mono" xml:space="preserve">      &quot;Sneha Reddy&quot;</text>
+<text x="48" y="621" class="mono" xml:space="preserve">    ]</text>
+<text x="48" y="645" class="mono" xml:space="preserve">  },</text>
+<text x="48" y="669" class="mono" xml:space="preserve">  {</text>
+<text x="48" y="693" class="mono" xml:space="preserve">    &quot;departmentId&quot;: 3,</text>
+<text x="48" y="717" class="mono" xml:space="preserve">    &quot;departmentName&quot;: &quot;MECH&quot;,</text>
+<text x="48" y="741" class="mono" xml:space="preserve">    &quot;studentCount&quot;: 2,</text>
+<text x="48" y="765" class="mono" xml:space="preserve">    &quot;students&quot;: [</text>
+<text x="48" y="789" class="mono" xml:space="preserve">      &quot;Arjun Singh&quot;,</text>
+<text x="48" y="813" class="mono" xml:space="preserve">      &quot;Kiran Patel&quot;</text>
+<text x="48" y="837" class="mono" xml:space="preserve">    ]</text>
+<text x="48" y="861" class="mono" xml:space="preserve">  }</text>
+<text x="48" y="885" class="mono" xml:space="preserve">]</text>
+</svg>

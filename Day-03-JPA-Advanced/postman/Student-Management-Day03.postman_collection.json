@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "Student Management - Day 03 JPA Advanced",
+    "description": "Wipro TalentNext Day 03: pagination, sorting, One-to-One / One-to-Many / Many-to-Many relationships and custom JPQL queries on MySQL studentdb.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Pagination page 0 size 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/page?page=0&size=2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "page"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pagination page 1 size 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/page?page=1&size=2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "page"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sort by name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/sort/name",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "sort",
+            "name"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sort by marks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/sort/marks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "sort",
+            "marks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Students by department CSE",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/department/CSE",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "department",
+            "CSE"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Student detail with address/department/courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Departments with students (One-to-Many)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/departments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "departments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Courses of student 1 (Many-to-Many)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/1/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "1",
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Enrol student 2 in course 2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/2/courses/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "2",
+            "courses",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "JPQL marks greater than 90",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/jpql/marks/90",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "jpql",
+            "marks",
+            "90"
+          ]
+        }
+      }
+    },
+    {
+      "name": "JPQL students by department ECE",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/jpql/department/ECE",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "jpql",
+            "department",
+            "ECE"
+          ]
+        }
+      }
+    },
+    {
+      "name": "JPQL average marks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/jpql/average-marks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "jpql",
+            "average-marks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "JPQL top 3 students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/jpql/top?limit=3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "jpql",
+            "top"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

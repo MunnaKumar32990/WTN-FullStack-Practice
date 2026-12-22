@@ -1,0 +1,362 @@
+Day 03 - Spring Data JPA Advanced Operations
+Live API test output (requests in Postman order)
+SUBSTITUTE OUTPUT: application configured for MySQL database studentdb; this verification run used H2 in MySQL compatibility mode because no MySQL server is available in this environment.
+Base URL in Postman/curl examples: http://localhost:8080
+
+### GET /students/page?page=0&size=2  [Exercise 1: pagination - Pageable, page 0 of 4]
+Status: 200
+{
+  "content": [
+    {
+      "studentId": 1,
+      "studentName": "Munna Kumar",
+      "department": "CSE",
+      "email": "munna@example.com",
+      "marks": 92.5
+    },
+    {
+      "studentId": 2,
+      "studentName": "Ananya Sharma",
+      "department": "ECE",
+      "email": "ananya@example.com",
+      "marks": 88.0
+    }
+  ],
+  "pageNumber": 0,
+  "pageSize": 2,
+  "totalElements": 8,
+  "totalPages": 4,
+  "first": true,
+  "last": false
+}
+
+### GET /students/sort/name  [Exercise 1: Sort.by("studentName") ASC]
+Status: 200
+[
+  {
+    "studentId": 2,
+    "studentName": "Ananya Sharma",
+    "department": "ECE",
+    "email": "ananya@example.com",
+    "marks": 88.0
+  },
+  {
+    "studentId": 5,
+    "studentName": "Arjun Singh",
+    "department": "MECH",
+    "email": "arjun@example.com",
+    "marks": 76.0
+  },
+  {
+    "studentId": 8,
+    "studentName": "Divya Rao",
+    "department": "CSE",
+    "email": "divya@example.com",
+    "marks": 90.5
+  },
+  {
+    "studentId": 7,
+    "studentName": "Kiran Patel",
+    "department": "MECH",
+    "email": "kiran@example.com",
+    "marks": 82.0
+  },
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 4,
+    "studentName": "Priya Nair",
+    "department": "CSE",
+    "email": "priya@example.com",
+    "marks": 95.0
+  },
+  {
+    "studentId": 3,
+    "studentName": "Rahul Verma",
+    "department": "CSE",
+    "email": "rahul@example.com",
+    "marks": 91.0
+  },
+  {
+    "studentId": 6,
+    "studentName": "Sneha Reddy",
+    "department": "ECE",
+    "email": "sneha@example.com",
+    "marks": 89.0
+  }
+]
+
+### GET /students/sort/marks  [Exercise 1: Sort.by("marks") DESC]
+Status: 200
+[
+  {
+    "studentId": 4,
+    "studentName": "Priya Nair",
+    "department": "CSE",
+    "email": "priya@example.com",
+    "marks": 95.0
+  },
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 3,
+    "studentName": "Rahul Verma",
+    "department": "CSE",
+    "email": "rahul@example.com",
+    "marks": 91.0
+  },
+  {
+    "studentId": 8,
+    "studentName": "Divya Rao",
+    "department": "CSE",
+    "email": "divya@example.com",
+    "marks": 90.5
+  },
+  {
+    "studentId": 6,
+    "studentName": "Sneha Reddy",
+    "department": "ECE",
+    "email": "sneha@example.com",
+    "marks": 89.0
+  },
+  {
+    "studentId": 2,
+    "studentName": "Ananya Sharma",
+    "department": "ECE",
+    "email": "ananya@example.com",
+    "marks": 88.0
+  },
+  {
+    "studentId": 7,
+    "studentName": "Kiran Patel",
+    "department": "MECH",
+    "email": "kiran@example.com",
+    "marks": 82.0
+  },
+  {
+    "studentId": 5,
+    "studentName": "Arjun Singh",
+    "department": "MECH",
+    "email": "arjun@example.com",
+    "marks": 76.0
+  }
+]
+
+### GET /students/department/CSE  [Exercise 1+3: JPQL join on department]
+Status: 200
+[
+  {
+    "studentId": 8,
+    "studentName": "Divya Rao",
+    "department": "CSE",
+    "email": "divya@example.com",
+    "marks": 90.5
+  },
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 4,
+    "studentName": "Priya Nair",
+    "department": "CSE",
+    "email": "priya@example.com",
+    "marks": 95.0
+  },
+  {
+    "studentId": 3,
+    "studentName": "Rahul Verma",
+    "department": "CSE",
+    "email": "rahul@example.com",
+    "marks": 91.0
+  }
+]
+
+### GET /students/1  [Exercise 2: One-to-One address, Many-to-One department]
+Status: 200
+{
+  "studentId": 1,
+  "studentName": "Munna Kumar",
+  "email": "munna@example.com",
+  "marks": 92.5,
+  "address": {
+    "addressId": 1,
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "pinCode": "500001"
+  },
+  "department": {
+    "departmentId": 1,
+    "departmentName": "CSE"
+  },
+  "courses": [
+    {
+      "courseId": 2,
+      "courseName": "Spring Boot",
+      "credits": 4
+    },
+    {
+      "courseId": 3,
+      "courseName": "DBMS",
+      "credits": 3
+    }
+  ]
+}
+
+### GET /departments  [Exercise 2: Department One-to-Many students]
+Status: 200
+[
+  {
+    "departmentId": 1,
+    "departmentName": "CSE",
+    "studentCount": 4,
+    "students": [
+      "Divya Rao",
+      "Munna Kumar",
+      "Priya Nair",
+      "Rahul Verma"
+    ]
+  },
+  {
+    "departmentId": 2,
+    "departmentName": "ECE",
+    "studentCount": 2,
+    "students": [
+      "Ananya Sharma",
+      "Sneha Reddy"
+    ]
+  },
+  {
+    "departmentId": 3,
+    "departmentName": "MECH",
+    "studentCount": 2,
+    "students": [
+      "Arjun Singh",
+      "Kiran Patel"
+    ]
+  }
+]
+
+### GET /students/1/courses  [Exercise 2: Many-to-Many via student_courses]
+Status: 200
+[
+  {
+    "courseId": 2,
+    "courseName": "Spring Boot",
+    "credits": 4
+  },
+  {
+    "courseId": 3,
+    "courseName": "DBMS",
+    "credits": 3
+  }
+]
+
+### POST /students/2/courses/2  [Exercise 2: enrol Ananya in Spring Boot]
+Status: 200
+{
+  "studentId": 2,
+  "studentName": "Ananya Sharma",
+  "email": "ananya@example.com",
+  "marks": 88.0,
+  "address": {
+    "addressId": 2,
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "pinCode": "600001"
+  },
+  "department": {
+    "departmentId": 2,
+    "departmentName": "ECE"
+  },
+  "courses": [
+    {
+      "courseId": 1,
+      "courseName": "Java Programming",
+      "credits": 4
+    },
+    {
+      "courseId": 2,
+      "courseName": "Spring Boot",
+      "credits": 4
+    }
+  ]
+}
+
+### GET /students/jpql/marks/90  [Exercise 3: JPQL WHERE s.marks > 90]
+Status: 200
+[
+  {
+    "studentId": 4,
+    "studentName": "Priya Nair",
+    "department": "CSE",
+    "email": "priya@example.com",
+    "marks": 95.0
+  },
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 3,
+    "studentName": "Rahul Verma",
+    "department": "CSE",
+    "email": "rahul@example.com",
+    "marks": 91.0
+  },
+  {
+    "studentId": 8,
+    "studentName": "Divya Rao",
+    "department": "CSE",
+    "email": "divya@example.com",
+    "marks": 90.5
+  }
+]
+
+### GET /students/jpql/average-marks  [Exercise 3: JPQL SELECT AVG(s.marks)]
+Status: 200
+{
+  "averageMarks": 88.0
+}
+
+### GET /students/jpql/top?limit=3  [Exercise 3: JPQL ORDER BY marks DESC, top 3]
+Status: 200
+[
+  {
+    "studentId": 4,
+    "studentName": "Priya Nair",
+    "department": "CSE",
+    "email": "priya@example.com",
+    "marks": 95.0
+  },
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5
+  },
+  {
+    "studentId": 3,
+    "studentName": "Rahul Verma",
+    "department": "CSE",
+    "email": "rahul@example.com",
+    "marks": 91.0
+  }
+]

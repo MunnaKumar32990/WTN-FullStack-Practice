@@ -8,7 +8,7 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | --- | --- | --- |
 | Day-01 | [Spring REST API Fundamentals](Day-01-Spring-REST/README.md) | Completed |
 | Day-02 | [Spring Data JPA and Database Connectivity](Day-02-Spring-Data-JPA/README.md) | Completed |
-| Day-03 | Spring Data JPA Advanced Operations | Planned |
+| Day-03 | [Spring Data JPA Advanced Operations](Day-03-JPA-Advanced/README.md) | Completed |
 | Day-04 | Exception Handling and REST API Validation | Planned |
 | Day-05 | Spring Testing and Mocking | Planned |
 
