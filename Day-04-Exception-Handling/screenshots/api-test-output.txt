@@ -1,0 +1,107 @@
+Day 04 - Exception Handling and REST API Validation
+API test output (requests in Postman order)
+Base URL: http://localhost:8080
+
+### POST /students  [Valid request passes @Valid checks]
+Request body: {"studentName": "Rahul Verma", "department": "CSE", "email": "rahul@example.com", "marks": 91.0}
+Status: 201
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 91.0
+}
+
+### GET /students/1  [Existing student]
+Status: 200
+{
+  "studentId": 1,
+  "studentName": "Munna Kumar",
+  "department": "CSE",
+  "email": "munna@example.com",
+  "marks": 92.5
+}
+
+### GET /students/9999  [StudentNotFoundException -> 404]
+Status: 404
+{
+  "timestamp": "2026-12-22T18:36:01.803802643",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Student not found with id: 9999",
+  "path": "/students/9999",
+  "fieldErrors": {}
+}
+
+### POST /students  [DuplicateStudentException -> 409]
+Request body: {"studentName": "Copy", "department": "CSE", "email": "munna@example.com", "marks": 80.0}
+Status: 409
+{
+  "timestamp": "2026-12-22T18:36:01.870375219",
+  "status": 409,
+  "error": "Conflict",
+  "message": "Student already exists with email: munna@example.com",
+  "path": "/students",
+  "fieldErrors": {}
+}
+
+### POST /students  [Marks validation: 0 to 100 -> 400]
+Request body: {"studentName": "Too Many Marks", "department": "CSE", "email": "marks@example.com", "marks": 150.0}
+Status: 400
+{
+  "timestamp": "2026-12-22T18:36:01.88529502",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Validation failed",
+  "path": "/students",
+  "fieldErrors": {
+    "marks": "Marks must be between 0 and 100"
+  }
+}
+
+### POST /students  [@NotBlank on studentName -> 400]
+Request body: {"studentName": "", "department": "CSE", "email": "noname@example.com", "marks": 70.0}
+Status: 400
+{
+  "timestamp": "2026-12-22T18:36:01.895743075",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Validation failed",
+  "path": "/students",
+  "fieldErrors": {
+    "studentName": "Student name cannot be empty"
+  }
+}
+
+### POST /students  [@Email validation -> 400]
+Request body: {"studentName": "Bad Email", "department": "CSE", "email": "not-an-email", "marks": 70.0}
+Status: 400
+{
+  "timestamp": "2026-12-22T18:36:01.90130219",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Validation failed",
+  "path": "/students",
+  "fieldErrors": {
+    "email": "Email must be valid"
+  }
+}
+
+### PUT /students/3  [Valid update]
+Request body: {"studentName": "Rahul Verma", "department": "CSE", "email": "rahul@example.com", "marks": 95.0}
+Status: 200
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 95.0
+}
+
+### DELETE /students/3  [Delete, then GET returns 404]
+Status: 204
+(no response body)
+
+### GET /students/3 (after delete)
+Status: 404

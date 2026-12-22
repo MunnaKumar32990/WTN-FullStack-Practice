@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "Student Management - Day 04 Exception Handling",
+    "description": "Wipro TalentNext Day 04: custom exceptions, global exception handling and Bean Validation. Run in order to see 201, 404, 409 and the 400 validation cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "POST valid student (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 91.0\n}"
+        }
+      }
+    },
+    {
+      "name": "GET student by id (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET missing student (404 StudentNotFoundException)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/9999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "9999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST duplicate email (409 DuplicateStudentException)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Copy\",\n  \"department\": \"CSE\",\n  \"email\": \"munna@example.com\",\n  \"marks\": 80.0\n}"
+        }
+      }
+    },
+    {
+      "name": "POST marks 150 (400 validation)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Too Many Marks\",\n  \"department\": \"CSE\",\n  \"email\": \"marks@example.com\",\n  \"marks\": 150.0\n}"
+        }
+      }
+    },
+    {
+      "name": "POST empty name (400 validation)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"CSE\",\n  \"email\": \"noname@example.com\",\n  \"marks\": 70.0\n}"
+        }
+      }
+    },
+    {
+      "name": "POST invalid email (400 validation)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Bad Email\",\n  \"department\": \"CSE\",\n  \"email\": \"not-an-email\",\n  \"marks\": 70.0\n}"
+        }
+      }
+    },
+    {
+      "name": "PUT update student (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "3"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 95.0\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE student (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET deleted student (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "3"
+          ]
+        }
+      }
+    }
+  ]
+}
