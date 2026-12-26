@@ -1,0 +1,132 @@
+Day 06 - API Documentation with Springdoc OpenAPI
+API test output
+
+GET /swagger-ui.html -> 200 (Swagger UI page served)
+
+### GET /v3/api-docs  [OpenAPI document: info, servers and paths]
+Status: 200
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Student Management API",
+    "description": "REST API for managing students, built with Spring Boot, Spring Data JPA and MySQL. Covers CRUD operations with validation and standard error responses.",
+    "contact": {
+      "name": "Munna Kumar",
+      "email": "munna@example.com"
+    },
+    "license": {
+      "name": "Wipro TalentNext Lab Practice"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Local development server"
+    }
+  ],
+  "paths": {
+    "/students/{id}": [
+      "get",
+      "put",
+      "delete"
+    ],
+    "/students": [
+      "get",
+      "post"
+    ]
+  }
+}
+
+### GET /v3/api-docs  [Documented POST /students with 201/400/409 responses]
+Status: 200
+{
+  "POST /students": {
+    "summary": "Create a student",
+    "description": "Creates a student after validation. The email must be unique and marks must be between 0 and 100.",
+    "responses": {
+      "201": "Student created",
+      "400": "Validation failed",
+      "409": "Duplicate email"
+    }
+  }
+}
+
+### GET /v3/api-docs  [@Schema descriptions and examples]
+Status: 200
+{
+  "StudentRequest": {
+    "type": "object",
+    "description": "Request body for creating or updating a student",
+    "properties": {
+      "studentName": {
+        "type": "string",
+        "description": "Student name",
+        "example": "Rahul Verma",
+        "minLength": 1
+      },
+      "department": {
+        "type": "string",
+        "description": "Department",
+        "example": "CSE",
+        "minLength": 1
+      },
+      "email": {
+        "type": "string",
+        "description": "Unique email address",
+        "example": "rahul@example.com",
+        "minLength": 1
+      },
+      "marks": {
+        "type": "number",
+        "format": "double",
+        "description": "Marks between 0 and 100",
+        "example": 91.0,
+        "maximum": 100.0,
+        "minimum": 0.0
+      }
+    },
+    "required": [
+      "marks"
+    ]
+  },
+  "ErrorResponse": {
+    "type": "object",
+    "description": "Standard error response returned for handled exceptions",
+    "properties": {
+      "timestamp": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "status": {
+        "type": "integer",
+        "format": "int32"
+      },
+      "error": {
+        "type": "string"
+      },
+      "message": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "fieldErrors": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+
+### POST /students  [Try it out: create student from Swagger UI example]
+Status: 201
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 91.0
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1161" viewBox="0 0 900 1161">
+<style>
+  .title { font: 600 26px -apple-system, Segoe UI, sans-serif; fill: #1f2328; }
+  .sub { font: 16px -apple-system, Segoe UI, sans-serif; fill: #59636e; }
+  .mono { font: 15px ui-monospace, Consolas, monospace; fill: #1f2328; white-space: pre; }
+  .badge { font: 700 16px -apple-system, Segoe UI, sans-serif; fill: #ffffff; }
+  .status { font: 600 17px -apple-system, Segoe UI, sans-serif; fill: #1a7f37; }
+</style>
+<rect width="900" height="1161" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<rect width="900" height="86" rx="14" fill="#f6f8fa"/>
+<text x="32" y="38" class="title">Day 06 - Springdoc OpenAPI (Swagger)</text>
+<text x="32" y="66" class="sub">@Schema descriptions and examples</text>
+<rect x="32" y="102" width="92" height="30" rx="7" fill="#1a7f37"/>
+<text x="78" y="123" text-anchor="middle" class="badge">GET</text>
+<text x="140" y="124" class="mono" xml:space="preserve">http://localhost:8080/v3/api-docs</text>
+<text x="868" y="124" text-anchor="end" class="status">200 OK</text>
+<text x="48" y="165" class="mono" xml:space="preserve">{</text>
+<text x="48" y="187" class="mono" xml:space="preserve">  &quot;StudentRequest&quot;: {</text>
+<text x="48" y="209" class="mono" xml:space="preserve">    &quot;type&quot;: &quot;object&quot;,</text>
+<text x="48" y="231" class="mono" xml:space="preserve">    &quot;description&quot;: &quot;Request body for creating or updating a student&quot;,</text>
+<text x="48" y="253" class="mono" xml:space="preserve">    &quot;properties&quot;: {</text>
+<text x="48" y="275" class="mono" xml:space="preserve">      &quot;studentName&quot;: {</text>
+<text x="48" y="297" class="mono" xml:space="preserve">        &quot;type&quot;: &quot;string&quot;,</text>
+<text x="48" y="319" class="mono" xml:space="preserve">        &quot;description&quot;: &quot;Student name&quot;,</text>
+<text x="48" y="341" class="mono" xml:space="preserve">        &quot;example&quot;: &quot;Rahul Verma&quot;,</text>
+<text x="48" y="363" class="mono" xml:space="preserve">        &quot;minLength&quot;: 1</text>
+<text x="48" y="385" class="mono" xml:space="preserve">      },</text>
+<text x="48" y="407" class="mono" xml:space="preserve">      &quot;department&quot;: {</text>
+<text x="48" y="429" class="mono" xml:space="preserve">        &quot;type&quot;: &quot;string&quot;,</text>
+<text x="48" y="451" class="mono" xml:space="preserve">        &quot;description&quot;: &quot;Department&quot;,</text>
+<text x="48" y="473" class="mono" xml:space="preserve">        &quot;example&quot;: &quot;CSE&quot;,</text>
+<text x="48" y="495" class="mono" xml:space="preserve">        &quot;minLength&quot;: 1</text>
+<text x="48" y="517" class="mono" xml:space="preserve">      },</text>
+<text x="48" y="539" class="mono" xml:space="preserve">      &quot;email&quot;: {</text>
+<text x="48" y="561" class="mono" xml:space="preserve">        &quot;type&quot;: &quot;string&quot;,</text>
+<text x="48" y="583" class="mono" xml:space="preserve">        &quot;description&quot;: &quot;Unique email address&quot;,</text>
+<text x="48" y="605" class="mono" xml:space="preserve">        &quot;example&quot;: &quot;rahul@example.com&quot;,</text>
+<text x="48" y="627" class="mono" xml:space="preserve">        &quot;minLength&quot;: 1</text>
+<text x="48" y="649" class="mono" xml:space="preserve">      },</text>
+<text x="48" y="671" class="mono" xml:space="preserve">      &quot;marks&quot;: {</text>
+<text x="48" y="693" class="mono" xml:space="preserve">        &quot;type&quot;: &quot;number&quot;,</text>
+<text x="48" y="715" class="mono" xml:space="preserve">        &quot;format&quot;: &quot;double&quot;,</text>
+<text x="48" y="737" class="mono" xml:space="preserve">        &quot;description&quot;: &quot;Marks between 0 and 100&quot;,</text>
+<text x="48" y="759" class="mono" xml:space="preserve">        &quot;example&quot;: 91.0,</text>
+<text x="48" y="781" class="mono" xml:space="preserve">        &quot;maximum&quot;: 100.0,</text>
+<text x="48" y="803" class="mono" xml:space="preserve">        &quot;minimum&quot;: 0.0</text>
+<text x="48" y="825" class="mono" xml:space="preserve">      }</text>
+<text x="48" y="847" class="mono" xml:space="preserve">    },</text>
+<text x="48" y="869" class="mono" xml:space="preserve">    &quot;required&quot;: [</text>
+<text x="48" y="891" class="mono" xml:space="preserve">      &quot;marks&quot;</text>
+<text x="48" y="913" class="mono" xml:space="preserve">    ]</text>
+<text x="48" y="935" class="mono" xml:space="preserve">  },</text>
+<text x="48" y="957" class="mono" xml:space="preserve">  &quot;ErrorResponse&quot;: {</text>
+<text x="48" y="979" class="mono" xml:space="preserve">    &quot;type&quot;: &quot;object&quot;,</text>
+<text x="48" y="1001" class="mono" xml:space="preserve">    &quot;description&quot;: &quot;Standard error response returned for handled exceptions&quot;,</text>
+<text x="48" y="1023" class="mono" xml:space="preserve">    &quot;properties&quot;: {</text>
+<text x="48" y="1045" class="mono" xml:space="preserve">      &quot;timestamp&quot;: {</text>
+<text x="48" y="1067" class="mono" xml:space="preserve">        &quot;type&quot;: &quot;string&quot;,</text>
+<text x="48" y="1089" class="mono" xml:space="preserve">  ...</text>
+</svg>
