@@ -1,0 +1,46 @@
+Day 05 - Spring Testing and Mocking
+Test output (mvn test)
+
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.679 s -- in com.wipro.talentnext.studentmanagement.StudentControllerMockMvcTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.724 s -- in com.wipro.talentnext.studentmanagement.StudentServiceMockitoTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in com.wipro.talentnext.studentmanagement.StudentServiceTest
+Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+### Exercise 1: JUnit tests for StudentService (9 tests)
+StudentServiceTest
+  PASS  createStudent saves and returns the new student
+  PASS  getStudentById returns the student when the id exists
+  PASS  getStudentById throws StudentNotFoundException for a missing id
+  PASS  getAllStudents returns every student
+  PASS  updateStudent changes the stored fields
+  PASS  deleteStudent removes an existing student
+  PASS  deleteStudent throws StudentNotFoundException for a missing id
+  PASS  createStudent rejects marks outside 0-100
+  PASS  createStudent rejects a duplicate email
+
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+
+### Exercise 2: Mockito - @Mock, @InjectMocks, when/verify (6 tests)
+StudentServiceMockitoTest
+  PASS  when/thenReturn stubs the repository, verify checks save() was called once
+  PASS  ArgumentCaptor checks the exact student passed to save()
+  PASS  verify(never()) proves save() is not called for a duplicate email
+  PASS  verify(never()) proves save() is not called for invalid marks
+  PASS  getStudentById verifies findById() is called with the requested id
+  PASS  deleteStudent verifies deleteById() is called for an existing student
+
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+
+### Exercise 3: MockMvc endpoint tests (8 tests)
+StudentControllerMockMvcTest
+  PASS  GET /students returns 200 with the student list
+  PASS  GET /students/{id} returns 200 for an existing student
+  PASS  GET /students/{id} returns 404 with the error body for a missing student
+  PASS  POST /students returns 201 with a Location header for a valid student
+  PASS  POST /students returns 409 for a duplicate email
+  PASS  POST /students returns 400 with field errors for invalid input
+  PASS  PUT /students/{id} returns 200 for a valid update
+  PASS  DELETE /students/{id} returns 204 and calls the service
+
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0

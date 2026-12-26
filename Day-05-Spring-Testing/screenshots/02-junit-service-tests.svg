@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="503" viewBox="0 0 900 503">
+<style>
+  .title { font: 600 26px -apple-system, Segoe UI, sans-serif; fill: #1f2328; }
+  .sub { font: 16px -apple-system, Segoe UI, sans-serif; fill: #59636e; }
+  .mono { font: 16px ui-monospace, Consolas, monospace; white-space: pre; }
+  .badge { font: 700 16px -apple-system, Segoe UI, sans-serif; fill: #ffffff; }
+  .status { font: 600 17px -apple-system, Segoe UI, sans-serif; fill: #1a7f37; }
+</style>
+<rect width="900" height="503" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<rect width="900" height="86" rx="14" fill="#f6f8fa"/>
+<text x="32" y="38" class="title">Day 05 - Spring Testing and Mocking</text>
+<text x="32" y="66" class="sub">Exercise 1: JUnit tests for StudentService (9 tests)</text>
+<rect x="32" y="102" width="92" height="30" rx="7" fill="#1a7f37"/>
+<text x="78" y="123" text-anchor="middle" class="badge">TEST</text>
+<text x="140" y="124" class="mono" xml:space="preserve">mvn test</text>
+<text x="868" y="124" text-anchor="end" class="status">BUILD SUCCESS</text>
+<text x="48" y="165" class="mono" fill="#1f2328" xml:space="preserve">StudentServiceTest</text>
+<text x="48" y="189" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  createStudent saves and returns the new student</text>
+<text x="48" y="213" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  getStudentById returns the student when the id exists</text>
+<text x="48" y="237" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  getStudentById throws StudentNotFoundException for a missing id</text>
+<text x="48" y="261" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  getAllStudents returns every student</text>
+<text x="48" y="285" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  updateStudent changes the stored fields</text>
+<text x="48" y="309" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  deleteStudent removes an existing student</text>
+<text x="48" y="333" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  deleteStudent throws StudentNotFoundException for a missing id</text>
+<text x="48" y="357" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  createStudent rejects marks outside 0-100</text>
+<text x="48" y="381" class="mono" fill="#1a7f37" xml:space="preserve">  PASS  createStudent rejects a duplicate email</text>
+<text x="48" y="405" class="mono" fill="#1f2328" xml:space="preserve"></text>
+<text x="48" y="429" class="mono" fill="#1f2328" xml:space="preserve">Tests run: 9, Failures: 0, Errors: 0, Skipped: 0</text>
+</svg>
