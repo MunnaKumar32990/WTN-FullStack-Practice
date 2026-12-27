@@ -1,0 +1,29 @@
+Day 08 - Eureka Discovery and OpenFeign
+API output in Postman order
+
+GET http://localhost:8761/ -> 200 OK (Eureka dashboard)
+
+GET http://localhost:8082/courses -> 200 OK
+[{"courseId":1,"courseName":"Java Programming","credits":4},{"courseId":2,"courseName":"Spring Boot","credits":4},{"courseId":3,"courseName":"DBMS","credits":3}]
+
+GET http://localhost:8081/students -> 200 OK
+[{"studentId":1,"studentName":"Munna Kumar","department":"CSE","email":"munna@example.com","marks":92.5,"courseId":null},{"studentId":2,"studentName":"Ananya Sharma","department":"ECE","email":"ananya@example.com","marks":88.0,"courseId":null}]
+
+GET http://localhost:8083/marks -> 200 OK
+[{"marksId":1,"studentId":1,"subject":"Java Programming","marksObtained":92.5,"maxMarks":100.0},{"marksId":2,"studentId":1,"subject":"Spring Boot","marksObtained":90.0,"maxMarks":100.0},{"marksId":3,"studentId":2,"subject":"Java Programming","marksObtained":88.0,"maxMarks":100.0}]
+
+GET http://localhost:8083/marks/student/1 -> 200 OK
+[{"marksId":1,"studentId":1,"subject":"Java Programming","marksObtained":92.5,"maxMarks":100.0},{"marksId":2,"studentId":1,"subject":"Spring Boot","marksObtained":90.0,"maxMarks":100.0}]
+
+POST http://localhost:8082/courses -> 201 Created
+{"courseId":4,"courseName":"Microservices","credits":4}
+
+POST http://localhost:8083/marks -> 201 Created
+{"marksId":4,"studentId":2,"subject":"DBMS","marksObtained":85.0,"maxMarks":100.0}
+
+Enrolment endpoint (student-service resolves course-service by
+name through Eureka and calls it with OpenFeign):
+POST http://localhost:8081/students/1/enroll/2
+
+Tests: eureka-server 1, student-service 3, course-service 4,
+marks-service 5 - 13 tests, all passing.
