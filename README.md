@@ -14,7 +14,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-06 | [API Documentation with Springdoc OpenAPI (Swagger)](Day-06-Swagger-OpenAPI/README.md) | Completed |
 | Day-07 | [Monolith to Microservices](Day-07-Microservices/README.md) | Completed |
 | Day-08 | [Eureka Discovery and OpenFeign](Day-08-Eureka-Discovery/README.md) | Completed |
-| Day-09 | Spring Cloud Gateway | Planned |
+| Day-09 | [Spring Cloud Gateway](Day-09-Spring-Cloud-Gateway/README.md) | Completed |
+| Day-10 | Circuit Breaker using Resilience4J | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`

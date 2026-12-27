@@ -1,0 +1,26 @@
+Day 09 - Spring Cloud Gateway
+API output in Postman order
+
+GET http://localhost:8080/actuator/health -> 200
+{"status":"UP"}
+
+GET http://localhost:8080/actuator/gateway/routes -> 200
+[
+  {"route_id":"student-service","predicate":"Paths: [/api/students/**]","filters":["StripPrefix parts = 1"],"uri":"lb://student-service"},
+  {"route_id":"course-service","predicate":"Paths: [/api/courses/**]","filters":["StripPrefix parts = 1"],"uri":"lb://course-service"},
+  {"route_id":"marks-service","predicate":"Paths: [/api/marks/**]","filters":["StripPrefix parts = 1"],"uri":"lb://marks-service"}
+]
+
+Direct service access (for comparison with gateway access):
+
+GET http://localhost:8081/students -> 200
+[{"studentId":1,"studentName":"Munna Kumar","department":"CSE","email":"munna@example.com","marks":92.5,"courseId":null},{"studentId":2,"studentName":"Ananya Sharma","department":"ECE","email":"ananya@example.com","marks":88.0,"courseId":null}]
+
+GET http://localhost:8082/courses -> 200
+[{"courseId":1,"courseName":"Java Programming","credits":4},{"courseId":2,"courseName":"Spring Boot","credits":4},{"courseId":3,"courseName":"DBMS","credits":3}]
+
+GET http://localhost:8083/marks -> 200
+[{"marksId":1,"studentId":1,"subject":"Java Programming","marksObtained":92.5,"maxMarks":100.0},{"marksId":2,"studentId":1,"subject":"Spring Boot","marksObtained":90.0,"maxMarks":100.0},{"marksId":3,"studentId":2,"subject":"Java Programming","marksObtained":88.0,"maxMarks":100.0}]
+
+Gateway route tests (mvn test in api-gateway):
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
