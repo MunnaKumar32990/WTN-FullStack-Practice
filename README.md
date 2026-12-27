@@ -15,7 +15,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-07 | [Monolith to Microservices](Day-07-Microservices/README.md) | Completed |
 | Day-08 | [Eureka Discovery and OpenFeign](Day-08-Eureka-Discovery/README.md) | Completed |
 | Day-09 | [Spring Cloud Gateway](Day-09-Spring-Cloud-Gateway/README.md) | Completed |
-| Day-10 | Circuit Breaker using Resilience4J | Planned |
+| Day-10 | [Circuit Breaker using Resilience4J](Day-10-Resilience4J-Circuit-Breaker/README.md) | Completed |
+| Day-11 | Event-Driven Microservices using Apache Kafka | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`

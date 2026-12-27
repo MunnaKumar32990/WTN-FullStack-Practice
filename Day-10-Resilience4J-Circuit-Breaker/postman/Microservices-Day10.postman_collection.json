@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Microservices Day 10 - Resilience4J Circuit Breaker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Enrol student in course (through gateway)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/1/enroll/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "1",
+            "enroll",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Enrol student in course (direct)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students/1/enroll/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "students",
+            "1",
+            "enroll",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Enrol in missing course (404, no fallback)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students/1/enroll/9999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "students",
+            "1",
+            "enroll",
+            "9999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Enrol missing student (404, no fallback)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students/9999/enroll/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "students",
+            "9999",
+            "enroll",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Circuit breaker state",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/actuator/circuitbreakers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "actuator",
+            "circuitbreakers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Circuit breaker events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/actuator/circuitbreakerevents",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "actuator",
+            "circuitbreakerevents"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Student service health (includes circuit breaker)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/actuator/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "actuator",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "students"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Eureka dashboard (open in browser)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8761/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8761",
+          "path": [
+            ""
+          ]
+        }
+      }
+    }
+  ]
+}

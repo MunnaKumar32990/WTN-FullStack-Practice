@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="396" viewBox="0 0 900 396">
+<style>
+  .title { font: 600 26px -apple-system, Segoe UI, sans-serif; fill: #1f2328; }
+  .sub { font: 16px -apple-system, Segoe UI, sans-serif; fill: #59636e; }
+  .mono { font: 16px ui-monospace, Consolas, monospace; fill: #1f2328; white-space: pre; }
+  .badge { font: 700 16px -apple-system, Segoe UI, sans-serif; fill: #ffffff; }
+  .status { font: 600 17px -apple-system, Segoe UI, sans-serif; fill: #1a7f37; }
+</style>
+<rect width="900" height="396" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<rect width="900" height="86" rx="14" fill="#f6f8fa"/>
+<text x="32" y="38" class="title">Day 10 - Resilience4J Circuit Breaker</text>
+<text x="32" y="66" class="sub">test run across all five applications</text>
+<rect x="32" y="102" width="92" height="30" rx="7" fill="#1a7f37"/>
+<text x="78" y="123" text-anchor="middle" class="badge">TEST</text>
+<text x="140" y="124" class="mono" xml:space="preserve">mvn test (each module)</text>
+<text x="868" y="124" text-anchor="end" class="status">24 passed</text>
+<text x="48" y="165" class="mono" xml:space="preserve">student-service   Tests run: 9,  Failures: 0  (6 circuit breaker + 3 enrolment)</text>
+<text x="48" y="189" class="mono" xml:space="preserve">course-service    Tests run: 4,  Failures: 0</text>
+<text x="48" y="213" class="mono" xml:space="preserve">marks-service     Tests run: 5,  Failures: 0</text>
+<text x="48" y="237" class="mono" xml:space="preserve">eureka-server     Tests run: 1,  Failures: 0</text>
+<text x="48" y="261" class="mono" xml:space="preserve">api-gateway       Tests run: 5,  Failures: 0</text>
+<text x="48" y="285" class="mono" xml:space="preserve"></text>
+<text x="48" y="309" class="mono" xml:space="preserve">Circuit breaker tests cover: fallback on failure, 404 not masked,</text>
+<text x="48" y="333" class="mono" xml:space="preserve">circuit opening after repeated failures, configuration values,</text>
+<text x="48" y="357" class="mono" xml:space="preserve">and CLOSED -&gt; OPEN -&gt; HALF_OPEN -&gt; CLOSED state transitions.</text>
+</svg>

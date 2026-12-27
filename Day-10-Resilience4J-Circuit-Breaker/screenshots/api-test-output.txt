@@ -1,0 +1,30 @@
+Day 10 - Resilience4J Circuit Breaker - API output in Postman order
+Student-service on port 8081, course-service unavailable (failure simulated).
+
+1. GET http://localhost:8081/actuator/circuitbreakers
+   200 {"circuitBreakers":{"courseService":{"failureRate":"-1.0%","failureRateThreshold":"50.0%","bufferedCalls":0,"failedCalls":0,"notPermittedCalls":0,"state":"CLOSED"}}}
+
+2. GET http://localhost:8081/students
+   200 [{"studentId":1,"studentName":"Munna Kumar","department":"CSE","email":"munna@example.com","marks":92.5,"courseId":null},{"studentId":2,"studentName":"Ananya Sharma","department":"ECE","email":"ananya@example.com","marks":88.0,"courseId":null}]
+
+3. POST http://localhost:8081/students/1/enroll/2   (attempts 1-6, same response)
+   202 {"studentId":1,"studentName":"Munna Kumar","courseId":2,"courseName":"Course service unavailable - enrolment pending","credits":0,"status":"PENDING_COURSE_SERVICE"}
+
+4. GET http://localhost:8081/actuator/circuitbreakers
+   200 {"circuitBreakers":{"courseService":{"failureRate":"100.0%","failureRateThreshold":"50.0%","bufferedCalls":5,"failedCalls":5,"notPermittedCalls":1,"state":"OPEN"}}}
+
+5. GET http://localhost:8081/actuator/health
+   200 circuitBreakers component: courseService status CIRCUIT_OPEN, state OPEN, failedCalls 5
+
+6. POST http://localhost:8081/students/9999/enroll/2
+   404 {"status":404,"error":"Not Found","message":"Student not found with id: 9999"}
+
+7. After waiting 12 seconds (waitDurationInOpenState is 10s):
+   GET http://localhost:8081/actuator/circuitbreakers
+   200 {"circuitBreakers":{"courseService":{"failureRate":"-1.0%","bufferedCalls":0,"failedCalls":0,"notPermittedCalls":0,"state":"HALF_OPEN"}}}
+
+8. POST http://localhost:8081/students/1/enroll/2   (trial call, course-service still down)
+   202 {"studentId":1,"studentName":"Munna Kumar","courseId":2,"courseName":"Course service unavailable - enrolment pending","credits":0,"status":"PENDING_COURSE_SERVICE"}
+
+Tests: student-service 9, course-service 4, marks-service 5, eureka-server 1,
+api-gateway 5 - 24 tests, 0 failures.
