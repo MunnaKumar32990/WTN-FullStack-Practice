@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">
+<style>
+  .title { font: 600 26px -apple-system, Segoe UI, sans-serif; fill: #1f2328; }
+  .box { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+  .infra { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+  .db { fill: #fff8e6; stroke: #9a6700; stroke-width: 1.5; }
+  .name { font: 600 17px -apple-system, Segoe UI, sans-serif; fill: #1f2328; text-anchor: middle; }
+  .small { font: 13px -apple-system, Segoe UI, sans-serif; fill: #59636e; text-anchor: middle; }
+  .label { font: 13px -apple-system, Segoe UI, sans-serif; fill: #1f2328; text-anchor: middle; }
+  .arrow { stroke: #57606a; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  .dash { stroke: #8250df; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; marker-end: url(#headp); }
+</style>
+<defs>
+  <marker id="head" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#57606a"/></marker>
+  <marker id="headp" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8250df"/></marker>
+</defs>
+<rect width="1100" height="640" fill="#ffffff"/>
+<text x="32" y="40" class="title">Student Management Microservices - Architecture</text>
+
+<rect x="60" y="90" width="170" height="64" rx="10" class="box"/>
+<text x="145" y="118" class="name">Client</text>
+<text x="145" y="140" class="small">Postman / browser</text>
+
+<rect x="330" y="90" width="200" height="64" rx="10" class="infra"/>
+<text x="430" y="118" class="name">API Gateway</text>
+<text x="430" y="140" class="small">Spring Cloud Gateway :8080</text>
+
+<rect x="700" y="70" width="220" height="64" rx="10" class="infra"/>
+<text x="810" y="98" class="name">Eureka Server</text>
+<text x="810" y="120" class="small">Service discovery :8761</text>
+
+<rect x="90" y="280" width="220" height="84" rx="10" class="box"/>
+<text x="200" y="312" class="name">Student Service</text>
+<text x="200" y="334" class="small">Registration, enrolment :8081</text>
+<text x="200" y="352" class="small">Resilience4J circuit breaker</text>
+
+<rect x="440" y="280" width="220" height="84" rx="10" class="box"/>
+<text x="550" y="312" class="name">Course Service</text>
+<text x="550" y="334" class="small">Course management :8082</text>
+<text x="550" y="352" class="small">Swagger / OpenAPI</text>
+
+<rect x="790" y="280" width="220" height="84" rx="10" class="box"/>
+<text x="900" y="312" class="name">Marks Service</text>
+<text x="900" y="334" class="small">Marks management :8083</text>
+<text x="900" y="352" class="small">Kafka consumer</text>
+
+<rect x="440" y="450" width="220" height="64" rx="10" class="infra"/>
+<text x="550" y="478" class="name">Apache Kafka</text>
+<text x="550" y="500" class="small">Topic: student-events :9092</text>
+
+<rect x="110" y="540" width="180" height="56" rx="10" class="db"/>
+<text x="200" y="565" class="name">studentdb</text>
+<text x="200" y="585" class="small">MySQL</text>
+<rect x="460" y="540" width="180" height="56" rx="10" class="db"/>
+<text x="550" y="565" class="name">coursedb</text>
+<text x="550" y="585" class="small">MySQL</text>
+<rect x="810" y="540" width="180" height="56" rx="10" class="db"/>
+<text x="900" y="565" class="name">marksdb</text>
+<text x="900" y="585" class="small">MySQL</text>
+
+<path d="M230,122 L324,122" class="arrow"/>
+<text x="277" y="112" class="label">/api/**</text>
+<path d="M380,154 L240,274" class="arrow"/>
+<text x="270" y="215" class="label">lb://student-service</text>
+<path d="M430,154 L520,274" class="arrow"/>
+<text x="455" y="215" class="label">lb://course-service</text>
+<path d="M490,140 L850,274" class="arrow"/>
+<text x="720" y="200" class="label">lb://marks-service</text>
+
+<path d="M260,280 L700,120" class="dash"/>
+<path d="M580,280 L760,134" class="dash"/>
+<path d="M880,280 L850,140" class="dash"/>
+<text x="810" y="215" class="label" fill="#8250df">register + heartbeat</text>
+
+<path d="M310,322 L434,322" class="arrow"/>
+<text x="372" y="312" class="label">OpenFeign</text>
+<text x="372" y="345" class="small">validate course</text>
+
+<path d="M280,364 L470,444" class="arrow"/>
+<text x="330" y="420" class="label">publish event</text>
+<path d="M630,460 L830,370" class="arrow"/>
+<text x="770" y="435" class="label">consume event</text>
+
+<path d="M200,364 L200,534" class="arrow"/>
+<path d="M550,514 L550,534" class="arrow"/>
+<path d="M900,364 L900,534" class="arrow"/>
+</svg>

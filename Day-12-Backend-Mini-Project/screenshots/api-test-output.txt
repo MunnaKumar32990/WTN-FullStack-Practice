@@ -1,0 +1,43 @@
+Day 12 - Backend Mini-Project (Student Management Microservices)
+API output in Postman order
+
+GET http://localhost:8081/v3/api-docs
+200 OK
+{"openapi":"3.1.0","info":{"title":"Student Service API","version":"1.0.0",...},
+ "paths":{"/students":{...},"/students/{id}/enroll/{courseId}":{...}}}
+GET http://localhost:8081/swagger-ui.html -> 302 to Swagger UI
+
+GET http://localhost:8081/students
+200 OK
+[{"studentId":1,"studentName":"Munna Kumar","department":"CSE","email":"munna@example.com","marks":92.5,"courseId":null},
+ {"studentId":2,"studentName":"Ananya Sharma","department":"ECE","email":"ananya@example.com","marks":88.0,"courseId":null}]
+
+POST http://localhost:8081/students
+{"studentName":"Priya Nair","department":"CSE","email":"priya@example.com","marks":95.0}
+201 Created
+{"studentId":3,"studentName":"Priya Nair","department":"CSE","email":"priya@example.com","marks":95.0,"courseId":null}
+
+POST http://localhost:8081/students  (same email again)
+409 Conflict
+{"status":409,"error":"Conflict","message":"A student with email priya@example.com is already registered"}
+
+GET http://localhost:8081/actuator/health
+200 OK, status UP, circuitBreakers courseService state CLOSED
+
+GET http://localhost:8082/courses
+200 OK
+[{"courseId":1,"courseName":"Java Programming","credits":4},
+ {"courseId":2,"courseName":"Spring Boot","credits":4},
+ {"courseId":3,"courseName":"DBMS","credits":3}]
+GET http://localhost:8082/v3/api-docs -> 200, "title":"Course Service API"
+
+GET http://localhost:8083/marks
+200 OK
+[{"marksId":1,"studentId":1,"subject":"Java Programming","marksObtained":92.5,"maxMarks":100.0},
+ {"marksId":2,"studentId":1,"subject":"Spring Boot","marksObtained":90.0,"maxMarks":100.0},
+ {"marksId":3,"studentId":2,"subject":"Java Programming","marksObtained":88.0,"maxMarks":100.0}]
+GET http://localhost:8083/marks/student/1 -> 200, the two records for student 1
+GET http://localhost:8083/v3/api-docs -> 200, "title":"Marks Service API"
+
+Tests: student-service 16, course-service 4, marks-service 7,
+eureka-server 1, api-gateway 5 - 33 run, 0 failures.

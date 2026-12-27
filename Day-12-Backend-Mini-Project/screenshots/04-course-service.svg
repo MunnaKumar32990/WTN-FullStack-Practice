@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="377" viewBox="0 0 900 377">
+<style>
+  .title { font: 600 26px -apple-system, Segoe UI, sans-serif; fill: #1f2328; }
+  .sub { font: 16px -apple-system, Segoe UI, sans-serif; fill: #59636e; }
+  .mono { font: 16px ui-monospace, Consolas, monospace; fill: #1f2328; white-space: pre; }
+  .badge { font: 700 16px -apple-system, Segoe UI, sans-serif; fill: #ffffff; }
+  .status { font: 600 17px -apple-system, Segoe UI, sans-serif; fill: #1a7f37; }
+</style>
+<rect width="900" height="377" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<rect width="900" height="86" rx="14" fill="#f6f8fa"/>
+<text x="32" y="38" class="title">Day 12 - Backend Mini-Project</text>
+<text x="32" y="66" class="sub">Course service list and OpenAPI title</text>
+<rect x="32" y="102" width="92" height="30" rx="7" fill="#1a7f37"/>
+<text x="78" y="123" text-anchor="middle" class="badge">GET</text>
+<text x="140" y="124" class="mono" xml:space="preserve">http://localhost:8082/courses</text>
+<text x="868" y="124" text-anchor="end" class="status">200 OK</text>
+<text x="48" y="165" class="mono" xml:space="preserve">[</text>
+<text x="48" y="189" class="mono" xml:space="preserve">  { &quot;courseId&quot;: 1, &quot;courseName&quot;: &quot;Java Programming&quot;, &quot;credits&quot;: 4 },</text>
+<text x="48" y="213" class="mono" xml:space="preserve">  { &quot;courseId&quot;: 2, &quot;courseName&quot;: &quot;Spring Boot&quot;, &quot;credits&quot;: 4 },</text>
+<text x="48" y="237" class="mono" xml:space="preserve">  { &quot;courseId&quot;: 3, &quot;courseName&quot;: &quot;DBMS&quot;, &quot;credits&quot;: 3 }</text>
+<text x="48" y="261" class="mono" xml:space="preserve">]</text>
+<text x="48" y="285" class="mono" xml:space="preserve"></text>
+<text x="48" y="309" class="mono" xml:space="preserve">GET http://localhost:8082/v3/api-docs -&gt; 200</text>
+<text x="48" y="333" class="mono" xml:space="preserve">&quot;title&quot;: &quot;Course Service API&quot;</text>
+</svg>
