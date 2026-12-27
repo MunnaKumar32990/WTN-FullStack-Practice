@@ -1,0 +1,79 @@
+Day 07 - Monolith to Microservices
+API test output (both services running)
+
+### GET http://localhost:8082/courses  [course-service (8082, coursedb): list courses]
+Status: 200
+[
+  {
+    "courseId": 1,
+    "courseName": "Java Programming",
+    "credits": 4
+  },
+  {
+    "courseId": 2,
+    "courseName": "Spring Boot",
+    "credits": 4
+  },
+  {
+    "courseId": 3,
+    "courseName": "DBMS",
+    "credits": 3
+  }
+]
+
+### GET http://localhost:8081/students  [student-service (8081, studentdb): list students]
+Status: 200
+[
+  {
+    "studentId": 1,
+    "studentName": "Munna Kumar",
+    "department": "CSE",
+    "email": "munna@example.com",
+    "marks": 92.5,
+    "courseId": null
+  },
+  {
+    "studentId": 2,
+    "studentName": "Ananya Sharma",
+    "department": "ECE",
+    "email": "ananya@example.com",
+    "marks": 88.0,
+    "courseId": null
+  }
+]
+
+### POST http://localhost:8082/courses  [course-service: create course]
+Status: 201
+{
+  "courseId": 4,
+  "courseName": "Microservices",
+  "credits": 4
+}
+
+### POST http://localhost:8081/students  [student-service: create student]
+Status: 201
+{
+  "studentId": 3,
+  "studentName": "Rahul Verma",
+  "department": "CSE",
+  "email": "rahul@example.com",
+  "marks": 91.0,
+  "courseId": null
+}
+
+### GET http://localhost:8082/courses/2  [course-service endpoint used by enrolment call]
+Status: 200
+{
+  "courseId": 2,
+  "courseName": "Spring Boot",
+  "credits": 4
+}
+
+### Enrolment tests (student-service)
+StudentServiceEnrolmentTest (CourseClient mocked)
+  PASS  enrolStudent validates the course over REST and stores its id
+  PASS  enrolStudent propagates CourseNotFoundException and does not save
+  PASS  createStudent clears any supplied id and course reference
+
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS

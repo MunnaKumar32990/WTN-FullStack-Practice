@@ -12,7 +12,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-04 | [Exception Handling and REST API Validation](Day-04-Exception-Handling/README.md) | Completed |
 | Day-05 | [Spring Testing and Mocking](Day-05-Spring-Testing/README.md) | Completed |
 | Day-06 | [API Documentation with Springdoc OpenAPI (Swagger)](Day-06-Swagger-OpenAPI/README.md) | Completed |
-| Day-07 | Monolith to Microservices | Planned |
+| Day-07 | [Monolith to Microservices](Day-07-Microservices/README.md) | Completed |
+| Day-08 | Eureka, API Gateway, Resilience4J and Kafka | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`

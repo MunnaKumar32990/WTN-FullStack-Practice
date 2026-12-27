@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Day 07 Microservices",
+    "description": "Student service on 8081, course service on 8082. Enrolment calls the course service over REST.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Course service: GET all courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/courses"
+        }
+      }
+    },
+    {
+      "name": "Course service: POST course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/courses"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Microservices\",\n  \"credits\": 4\n}"
+        }
+      }
+    },
+    {
+      "name": "Student service: GET all students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students"
+        }
+      }
+    },
+    {
+      "name": "Student service: POST student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/students"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 91.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Student service: enrol student 1 in course 2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students/1/enroll/2"
+        }
+      }
+    },
+    {
+      "name": "Student service: enrol in missing course (404)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/students/1/enroll/9999"
+        }
+      }
+    }
+  ]
+}
