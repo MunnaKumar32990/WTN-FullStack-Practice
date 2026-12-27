@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Microservices Day 11 - Kafka",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register student (publishes event)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Priya Nair\",\n  \"department\": \"CSE\",\n  \"email\": \"priya@example.com\",\n  \"marks\": 95.0\n}"
+        }
+      }
+    },
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/students"
+      }
+    },
+    {
+      "name": "Received registration events (marks-service)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8083/marks/events/received"
+      }
+    },
+    {
+      "name": "List marks",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8083/marks"
+      }
+    },
+    {
+      "name": "Register student through gateway",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul Verma\",\n  \"department\": \"ECE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 88.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Received events through gateway",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/marks/events/received"
+      }
+    },
+    {
+      "name": "List courses",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8082/courses"
+      }
+    },
+    {
+      "name": "Enrol student in course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/students/1/enroll/2"
+      }
+    }
+  ]
+}

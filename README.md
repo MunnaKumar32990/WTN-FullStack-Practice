@@ -16,7 +16,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-08 | [Eureka Discovery and OpenFeign](Day-08-Eureka-Discovery/README.md) | Completed |
 | Day-09 | [Spring Cloud Gateway](Day-09-Spring-Cloud-Gateway/README.md) | Completed |
 | Day-10 | [Circuit Breaker using Resilience4J](Day-10-Resilience4J-Circuit-Breaker/README.md) | Completed |
-| Day-11 | Event-Driven Microservices using Apache Kafka | Planned |
+| Day-11 | [Event-Driven Microservices using Apache Kafka](Day-11-Kafka-Event-Driven/README.md) | Completed |
+| Day-12 | GenAI and Backend Mini-Project | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`

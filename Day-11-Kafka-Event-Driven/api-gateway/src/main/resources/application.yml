@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Gateway routes. Each route matches a public /api/... path,
+      # strips the /api prefix (StripPrefix=1 removes the first path
+      # segment) and forwards the request to a service instance
+      # chosen by the load balancer:
+      #
+      #   /api/students/**  -> lb://student-service  -> /students/**
+      #   /api/courses/**   -> lb://course-service   -> /courses/**
+      #   /api/marks/**     -> lb://marks-service    -> /marks/**
+      #
+      # lb:// means the service name is looked up in Eureka instead
+      # of using a fixed host and port (discovery-based routing).
+      routes:
+        - id: student-service
+          uri: lb://student-service
+          predicates:
+            - Path=/api/students/**
+          filters:
+            - StripPrefix=1
+        - id: course-service
+          uri: lb://course-service
+          predicates:
+            - Path=/api/courses/**
+          filters:
+            - StripPrefix=1
+        - id: marks-service
+          uri: lb://marks-service
+          predicates:
+            - Path=/api/marks/**
+          filters:
+            - StripPrefix=1
+
+server:
+  port: 8080
+
+# Register with the Eureka discovery server and fetch the registry
+# so lb:// routes can resolve service instances by name.
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# Actuator: health/info plus the gateway endpoint, which lists the
+# configured routes at /actuator/gateway/routes
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      enabled: true

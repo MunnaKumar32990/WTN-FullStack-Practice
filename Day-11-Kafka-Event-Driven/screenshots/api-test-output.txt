@@ -1,0 +1,25 @@
+Day 11 - Kafka Event-Driven Microservices
+API output in Postman order
+
+POST http://localhost:8081/students
+{"studentName":"Priya Nair","department":"CSE","email":"priya@example.com","marks":95.0}
+201 Created
+{"studentId":2,"studentName":"Priya Nair","department":"CSE","email":"priya@example.com","marks":95.0,"courseId":null}
+
+student-service log (broker not running in this run):
+WARN StudentEventProducer : Could not publish student registration event for student 2: org.springframework.kafka.KafkaException: Send failed
+Registration still returned 201 - publishing runs in the background and failures are logged.
+
+GET http://localhost:8081/students
+200 OK
+[{"studentId":1,"studentName":"Munna Kumar","department":"CSE","email":"munna@example.com","marks":92.5,"courseId":null},{"studentId":2,"studentName":"Priya Nair","department":"CSE","email":"priya@example.com","marks":95.0,"courseId":null},{"studentId":3,"studentName":"Ananya Sharma","department":"ECE","email":"ananya@example.com","marks":88.0,"courseId":null}]
+
+marks-service log:
+[Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Subscribed to topic(s): student-events
+
+GET http://localhost:8083/marks/events/received
+200 OK
+[]
+
+Tests: student-service 12, marks-service 7, course-service 4,
+eureka-server 1, api-gateway 5 - 29 run, 0 failures.
