@@ -1,0 +1,243 @@
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: left;
+  display: grid;
+  gap: 28px;
+}
+
+.app-header h1 {
+  margin: 0 0 8px;
+}
+
+.app-header p {
+  margin: 0;
+}
+
+.welcome-card,
+.student-details-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.welcome-card h2,
+.student-details-panel h2,
+.student-list h2 {
+  margin-top: 0;
+}
+
+.welcome-subtitle {
+  margin-bottom: 20px;
+}
+
+.student-details {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.student-details div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+}
+
+.student-details dt {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.student-details dd {
+  margin: 0;
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.student-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.student-card h3 {
+  margin: 0 0 4px;
+  color: var(--text-h);
+}
+
+.student-card-department {
+  margin: 0 0 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.student-card-details {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.student-card-details div {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+}
+
+.student-card-details dt {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.student-card-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-footer {
+  font-size: 15px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.student-search-label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.student-search input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  background: transparent;
+  color: var(--text-h);
+}
+
+.student-search-count {
+  margin: 8px 0 0;
+}
+
+.student-list-empty {
+  margin: 0;
+}
+
+.btn {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--accent-bg, transparent);
+  color: var(--text-h);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.student-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.student-search-row .student-search-count {
+  margin: 0;
+}
+
+.student-search-previous {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
+.loading-message {
+  margin: 0;
+  font-size: 18px;
+}
+
+.student-card-selected {
+  border-color: var(--accent);
+}
+
+.student-card-button {
+  margin-top: 14px;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-h);
+  width: 100%;
+  max-width: 480px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  background: transparent;
+  color: var(--text-h);
+}
+
+.form-error {
+  margin: 0;
+  color: #d64545;
+  font-weight: 600;
+}
+
+
+.registration-panel,
+.uncontrolled-panel,
+.submitted-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.registration-panel h2,
+.uncontrolled-panel h2,
+.submitted-panel h2 {
+  margin-top: 0;
+}
+
+.registration-panel form,
+.uncontrolled-panel form {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.form-field label {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.submitted-panel {
+  border-color: var(--accent);
+}
+
+.uncontrolled-panel .submitted-panel {
+  margin-top: 20px;
+  box-shadow: none;
+}

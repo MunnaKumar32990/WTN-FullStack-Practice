@@ -1,0 +1,42 @@
+Day 17 - Composable Components and Form Handling - run log
+
+Environment: Node v24.22.1, npm 10.9.4, Vite v8.4.6, React 19
+
+Registration validation (src/utils/validation.js, run with Node):
+  valid Kavya Iyer/CSE/kavya@example.com/85 -> {} (no errors)
+  all blank      -> name, department, email and marks errors
+  email "kavya.example" -> "Enter a valid email address."
+  email "a b@c.com"     -> "Enter a valid email address."
+  marks "150"    -> "Marks must be between 0 and 100."
+  marks "-1"     -> "Marks must be between 0 and 100."
+  marks "abc"    -> "Marks must be a number."
+  marks "0"      -> valid
+  marks "100"    -> valid
+  name "   "     -> "Name is required."
+  10/10 cases passed
+
+Forms in the app:
+  registration   -> controlled, one state object, single
+                    [name]: value change handler, FormField
+                    wrapper (children) for every field
+  submit invalid -> all fields touched, error under each
+                    invalid field, nothing added to the list
+  submit valid   -> student added with generated id 6,
+                    "Registered Successfully" panel shows the
+                    submitted details with grade, new card in
+                    the list, form reset
+  course pref.   -> uncontrolled, values read from refs on
+                    submit, formRef.reset() to clear
+
+npm install   -> packages installed
+npm run build -> 32 modules transformed, built in 236ms
+                 dist/index.html 0.47 kB, JS 229.31 kB (gzip 71.40 kB)
+npm run lint  -> 0 warnings, 0 errors (18 files)
+npm run dev   -> VITE v8.4.6 ready in 238 ms, http://localhost:5173/
+  GET / -> 200, <title>Student Management System</title>
+  GET /src/App.jsx -> 200
+  GET /src/components/StudentRegistrationForm.jsx -> 200
+  GET /src/components/FormField.jsx -> 200
+  GET /src/components/UncontrolledForm.jsx -> 200
+  GET /src/components/SubmittedStudent.jsx -> 200
+  GET /src/utils/validation.js -> 200

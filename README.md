@@ -22,7 +22,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-14 | [React Components and JSX](Day-14-React-Components/README.md) | Completed |
 | Day-15 | [React Props and State](Day-15-React-Props-State/README.md) | Completed |
 | Day-16 | [React Events, Refs and Lifecycle](Day-16-React-Events-Refs/README.md) | Completed |
-| Day-17 | Composable Components and Form Handling | Planned |
+| Day-17 | [Composable Components and Form Handling](Day-17-React-Forms/README.md) | Completed |
+| Day-18 | Higher Order Components and Render Props | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`
