@@ -1,0 +1,148 @@
+import {chromium} from '../../local/package/index.mjs'
+import {execFileSync} from 'node:child_process'
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const config=JSON.parse(readFileSync('local/settings.json','utf8'))
+const browser=await chromium.launch({executablePath:process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true})
+const stamp=Date.now()
+const url='http://127.0.0.1:8081/'
+const click=(p,name)=>p.getByText(name,{exact:true}).first().click()
+const see=(p,text)=>p.getByText(text).first().waitFor()
+const fill=(p,name,v)=>p.locator('[name='+name+']').fill(v)
+const shot=(p,k)=>p.screenshot({path:'local/'+k+'.png',fullPage:true})
+async function open(role){
+ const p=await browser.newPage({viewport:role==='FACULTY'?{width:390,height:844}:{width:1280,height:900}})
+ p.setDefaultTimeout(25000)
+ p.on('pageerror',e=>console.error(e.message))
+ p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())})
+ await p.goto(url)
+ if(role){
+  await click(p,'New reader? Create an account')
+  await fill(p,'name',role==='STUDENT'?'Test Student '+stamp:'Test Faculty '+stamp)
+  await p.selectOption('select',role)
+ }
+ await fill(p,'email',role?role+stamp+'@library.test':'desk@library.test')
+ await fill(p,'password',role?'ReadTest123!':config.admin)
+ await click(p,role?'Create account':'Sign in')
+ await see(p,'Java Programming')
+ console.log('Signed in',role||'LIBRARIAN')
+ return p
+}
+const row=(p,t)=>p.locator('section').filter({hasText:t}).first()
+async function totals(p){
+ await p.locator('.grid section').first().waitFor()
+ return p.locator('.grid section').evaluateAll(items=>Object.fromEntries(items.map(el=>[
+  el.querySelector('small').textContent,Number(el.querySelector('h1').textContent)
+ ])))
+}
+async function navigate(p,page){
+ const done=p.waitForResponse(r=>r.url().endsWith('/api/books'))
+ await click(p,page)
+ await done
+ await p.waitForTimeout(450)
+}
+try{
+ const a=await open(),s=await open('STUDENT'),f=await open('FACULTY')
+ await shot(a,'catalog')
+ await shot(f,'mobile')
+ await navigate(a,'Reports')
+ const before=await totals(a)
+ console.log('Initial report',before)
+ assert.equal(await s.getByText('Manage').count(),0)
+ await f.locator('select').selectOption({label:'Science'})
+ await see(f,'Cosmos')
+ const firstScience=f.locator('article').filter({hasText:'Reserve'}).first()
+ const scienceTitle=await firstScience.locator('h3').innerText()
+ const scienceStock=await firstScience.locator('span').innerText()
+ assert.equal(await f.getByText('Java Programming').count(),0)
+ await f.getByText('Reserve',{exact:true}).first().click()
+ await see(f,'Changes saved')
+ await navigate(f,'Reservations')
+ await click(f,'Cancel reservation')
+ await see(f,'0 awaiting collection')
+ await navigate(f,'Catalog')
+ assert.equal(await f.locator('article').filter({hasText:scienceTitle}).locator('span').innerText(),scienceStock)
+ console.log('Faculty filters, reserve and cancel passed')
+ await navigate(a,'Manage')
+ const cat='Test category '+stamp
+ a.once('dialog',d=>d.accept(cat))
+ await click(a,'+ Category')
+ await see(a,cat)
+ a.once('dialog',d=>d.accept(cat+' revised'))
+ await row(a,cat).getByText('Rename').click()
+ await see(a,cat+' revised')
+ await click(a,'+ Book')
+ await fill(a,'title','Test book '+stamp)
+ await fill(a,'author','Test author')
+ await a.selectOption('select',{label:cat+' revised'})
+ await click(a,'Save book')
+ await see(a,'Test book '+stamp)
+ await row(a,'Test book '+stamp).getByText('Edit').click()
+ await fill(a,'copies','3')
+ await click(a,'Save book')
+ await see(a,'Test book '+stamp+' · 3 copies')
+ await shot(a,'management')
+ for(const t of ['Test book '+stamp,cat+' revised']){
+  a.once('dialog',d=>d.accept())
+  await row(a,t).getByText('Delete').click()
+  await row(a,t).waitFor({state:'detached'})
+ }
+ console.log('Category and book CRUD passed')
+ for(const [title,late] of [['Java Programming',false],['Effective Java',true]]){
+  await s.locator('input[type=search]').fill(title)
+  assert.equal(await s.locator('article').count(),1)
+  const card=s.locator('article').filter({hasText:title})
+  const stock=await card.locator('span').innerText()
+  await card.getByText('Reserve',{exact:true}).click()
+  await see(s,'In your list')
+  assert.equal(parseInt(await card.locator('span').innerText()),parseInt(stock)-1)
+  await navigate(s,'Reservations')
+  await see(s,'Ready for pickup')
+  await shot(s,'reservation')
+  await navigate(a,'Reservations')
+  await row(a,'Test Student '+stamp).getByText('Issue book').click()
+  await see(a,'Changes saved')
+  await navigate(s,'Loans')
+  await see(s,'On loan')
+  const dates=(await row(s,title).innerText()).match(/\d{4}-\d{2}-\d{2}/g)
+  assert.equal((Date.parse(dates[1])-Date.parse(dates[0]))/86400000,14)
+  console.log(title,'14-day loan verified',dates)
+  await shot(s,'issued')
+  if(late){
+   const sql="UPDATE loan l JOIN member m ON l.member_id=m.id SET l.issued=CURRENT_DATE - INTERVAL 17 DAY,l.due=CURRENT_DATE - INTERVAL 3 DAY WHERE m.email='student"+stamp+"@library.test' AND l.returned IS NULL"
+   execFileSync('C:/Program Files/MySQL/MySQL Server 8.0/bin/mysql.exe',['--no-defaults','-h127.0.0.1','-P3307','-ulibrary','library','-e',sql],{env:{...process.env,MYSQL_PWD:config.db}})
+   await navigate(s,'↻ Refresh')
+   await row(s,title).getByText(/Overdue/).waitFor()
+   await see(s,'My fines · ₹15')
+   await shot(s,'overdue')
+  }
+  await navigate(a,'Loans')
+  await a.locator('section').filter({hasText:'Test Student '+stamp}).filter({hasText:title}).getByText('Return book').click()
+  await see(a,'Changes saved')
+  await navigate(s,'↻ Refresh')
+  await row(s,title).getByText(/Returned/).waitFor()
+  await see(s,'My fines · ₹'+(late?15:0))
+  await navigate(s,'Inbox')
+  await see(s,'Returned · '+title+' · fine ₹'+(late?15:0))
+  await see(s,'Collected · '+title)
+  await see(s,'Ready for pickup · '+title)
+  await shot(s,'inbox')
+  await navigate(s,'Catalog')
+  assert.equal(await card.locator('span').innerText(),stock)
+  console.log(title,'stock restored, notifications and fine passed')
+ }
+ await navigate(a,'Reports')
+ await see(a,'Test Student '+stamp)
+ await see(a,'Fines (INR)')
+ const after=await totals(a)
+ console.log('Final report',after)
+ assert.deepEqual(after,{...before,Returned:before.Returned+2,'Fines (INR)':before['Fines (INR)']+15})
+ await shot(a,'reports')
+ await s.locator('summary').click()
+ await click(s,'Sign out ↗')
+ await see(s,'Sign in')
+ console.log('Reports and logout passed')
+}catch(e){
+ for(const c of browser.contexts())for(const p of c.pages())console.error(p.url(),(await p.locator('body').innerText()).slice(0,330))
+ throw e
+}finally{await browser.close()}

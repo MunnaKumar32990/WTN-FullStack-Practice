@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>library</groupId>
+  <artifactId>folio-backend</artifactId>
+  <version>1.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>discovery</module>
+    <module>gateway</module>
+    <module>services</module>
+  </modules>
+</project>

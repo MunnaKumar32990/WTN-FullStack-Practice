@@ -1,0 +1,107 @@
+x-app: &app
+  image: eclipse-temurin:21-jre
+  volumes: ["./backend/services/target/library-1.0.jar:/app.jar:ro"]
+  command: java -Xmx256m -jar /app.jar
+  depends_on:
+    auth: {condition: service_healthy}
+  environment: &env
+    DB_URL: jdbc:mysql://mysql:3306/library?allowPublicKeyRetrieval=true&useSSL=false
+    DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+    REGISTRY: http://discovery:8761/eureka/
+    KAFKA: kafka:9092
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: library
+      MYSQL_USER: library
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes: ["library-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","127.0.0.1"]
+      interval: 5s
+      retries: 30
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+  discovery:
+    image: eclipse-temurin:21-jre
+    volumes: ["./backend/discovery/target/discovery-1.0.jar:/app.jar:ro"]
+    command: java -Xmx256m -jar /app.jar
+    ports: ["127.0.0.1:8761:8761"]
+  gateway:
+    image: eclipse-temurin:21-jre
+    volumes: ["./backend/gateway/target/gateway-1.0.jar:/app.jar:ro"]
+    command: java -Xmx256m -jar /app.jar
+    environment:
+      REGISTRY: http://discovery:8761/eureka/
+    ports: ["127.0.0.1:8081:8080"]
+  auth:
+    <<: *app
+    ports: ["127.0.0.1:8100:8080"]
+    environment:
+      <<: *env
+      SERVICE: auth
+      SPRING_PROFILES_ACTIVE: auth
+    depends_on:
+      mysql: {condition: service_healthy}
+      discovery: {condition: service_started}
+      kafka: {condition: service_started}
+    healthcheck:
+      test: ["CMD","bash","-c","echo > /dev/tcp/localhost/8080"]
+      interval: 5s
+      retries: 40
+  user:
+    <<: *app
+    ports: ["127.0.0.1:8101:8080"]
+    environment:
+      <<: *env
+      SERVICE: user
+      SPRING_PROFILES_ACTIVE: user
+  book:
+    <<: *app
+    ports: ["127.0.0.1:8102:8080"]
+    environment:
+      <<: *env
+      SERVICE: book
+      SPRING_PROFILES_ACTIVE: book
+  issue:
+    <<: *app
+    ports: ["127.0.0.1:8103:8080"]
+    environment:
+      <<: *env
+      SERVICE: issue
+      SPRING_PROFILES_ACTIVE: issue
+  reservation:
+    <<: *app
+    ports: ["127.0.0.1:8104:8080"]
+    environment:
+      <<: *env
+      SERVICE: reservation
+      SPRING_PROFILES_ACTIVE: reservation
+  fine:
+    <<: *app
+    ports: ["127.0.0.1:8105:8080"]
+    environment:
+      <<: *env
+      SERVICE: fine
+      SPRING_PROFILES_ACTIVE: fine
+  notification:
+    <<: *app
+    ports: ["127.0.0.1:8106:8080"]
+    environment:
+      <<: *env
+      SERVICE: notification
+      SPRING_PROFILES_ACTIVE: notification
+volumes:
+  library-data:
