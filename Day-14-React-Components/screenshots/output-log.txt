@@ -1,0 +1,53 @@
+Day 14 - React Components and JSX
+Output log
+
+$ node --version
+v24.22.1
+$ npm --version
+10.9.4
+
+$ npm install
+added 27 packages
+(react 19.3.1, react-dom 19.3.1, vite 8.4.5, @vitejs/plugin-react 6.3.1)
+
+$ npm run dev
+VITE v8.4.6  ready in 254 ms
+Local: http://localhost:5173/
+
+GET http://localhost:5173/                                   -> 200
+<title>Student Management System</title>
+GET http://localhost:5173/src/App.jsx                        -> 200
+GET http://localhost:5173/src/components/Header.jsx          -> 200
+GET http://localhost:5173/src/components/Footer.jsx          -> 200
+GET http://localhost:5173/src/components/StudentList.jsx     -> 200
+GET http://localhost:5173/src/components/StudentCard.jsx     -> 200
+GET http://localhost:5173/src/components/StudentDetails.jsx  -> 200
+GET http://localhost:5173/src/data/students.js               -> 200
+
+Page composition rendered by App.jsx:
+  Header         Student Management System
+                 React frontend - Day 14: React Components and JSX
+  Welcome        Welcome, Munna Kumar
+  StudentList    Students (5)
+    StudentCard  Munna Kumar    CSE    munna@example.com    92.5
+    StudentCard  Ananya Sharma  ECE    ananya@example.com   88
+    StudentCard  Priya Nair     CSE    priya@example.com    95
+    StudentCard  Rahul Verma    MECH   rahul@example.com    76.5
+    StudentCard  Sneha Reddy    CSE    sneha@example.com    90
+  StudentDetails Student ID 1, Munna Kumar, CSE,
+                 munna@example.com, Marks 92.5
+  Footer         Student Management System - built with React and Vite.
+
+$ npm run build
+vite v8.4.6 building client environment for production...
+24 modules transformed.
+dist/index.html                   0.47 kB | gzip:  0.30 kB
+dist/assets/index-DyXShDnD.css    3.04 kB | gzip:  1.13 kB
+dist/assets/index-Cr47meBm.js   221.48 kB | gzip: 69.15 kB
+built in 302ms
+
+Production bundle contains all five student names, the Header and
+Footer text, the Student Details heading and the Welcome card.
+
+$ npm run lint
+Found 0 warnings and 0 errors.

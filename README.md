@@ -19,7 +19,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-11 | [Event-Driven Microservices using Apache Kafka](Day-11-Kafka-Event-Driven/README.md) | Completed |
 | Day-12 | [GenAI and Backend Mini-Project](Day-12-Backend-Mini-Project/README.md) | Completed |
 | Day-13 | [Introduction to React and Project Setup](Day-13-React-Setup/README.md) | Completed |
-| Day-14 | React Components and JSX | Planned |
+| Day-14 | [React Components and JSX](Day-14-React-Components/README.md) | Completed |
+| Day-15 | React Props and State | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`
