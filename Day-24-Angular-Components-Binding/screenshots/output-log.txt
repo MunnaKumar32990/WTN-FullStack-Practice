@@ -1,0 +1,32 @@
+Day 24 - Angular Components and Data Binding
+=============================================
+
+$ npm install
+added 300 packages
+
+$ ng build
+main-6OFU3C5T.js    | main   | 175.70 kB | 49.60 kB transfer
+styles-6LEHDZTJ.css | styles | 936 bytes
+Initial total       |        | 176.63 kB | 50.53 kB transfer
+Application bundle generation complete.
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+src/app/app.spec.ts (2 tests)
+Test Files  1 passed (1)
+Tests       2 passed (2)
+
+$ ng serve --port 4200
+Application bundle generation complete.
+Local:   http://localhost:4200/
+GET http://localhost:4200/ -> 200
+<title>Student Management System</title>
+
+Page content:
+Student Management System
+Day 24 - Angular Components and Data Binding
+Search students [input] Clear
+5 student(s) found
+Students (5): Munna Kumar 92.5 A, Ananya Sharma 88 B,
+Priya Nair 95 A, Rahul Verma 76.5 C, Sneha Reddy 90 A
+Student Details: Munna Kumar, CSE, 92.5 (Grade A, Pass)

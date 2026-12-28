@@ -1,0 +1,11 @@
+<section class="card">
+  <h3>Lifecycle demo</h3>
+  <p>Message input: <strong>{{ message }}</strong> &middot; Count input: <strong>{{ count }}</strong></p>
+  <p>Timer (started in ngOnInit): {{ seconds() }} second(s) &middot;
+     ngDoCheck calls so far: {{ doCheckCount }}</p>
+  <ng-content />
+  <h4>Hook log</h4>
+  <ol class="log">
+    @for (entry of log(); track $index) { <li>{{ entry }}</li> }
+  </ol>
+</section>

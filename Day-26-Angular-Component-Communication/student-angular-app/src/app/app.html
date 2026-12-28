@@ -1,0 +1,24 @@
+<main class="page">
+  <app-header [title]="title()" subtitle="Day 26 - Nested Components and Component Communication" />
+  <section class="card search">
+    <label for="search">Search students</label>
+    <input id="search" #searchBox type="text" placeholder="Search by name or department"
+           [(ngModel)]="searchText" />
+    <button type="button" class="secondary" (click)="clearSearch()">Clear</button>
+    <button type="button" class="secondary" (click)="focusSearch()">Focus search</button>
+    <button type="button" (click)="restore()">Restore list</button>
+    <p class="muted">{{ filtered().length }} student(s) found for "{{ searchText }}"</p>
+    @if (message()) { <p class="message">{{ message() }}</p> }
+  </section>
+  <app-panel title="Class summary">
+    <p>Today: {{ today | date: 'EEEE, dd MMMM yyyy' }} &middot;
+       Average: {{ averageMarks() | number: '1.1-1' }} marks
+       @if (topper(); as t) { &middot; Topper: {{ t.name | uppercase }} with {{ t.marks }} }</p>
+  </app-panel>
+  <app-student-list [students]="filtered()" [selectedId]="selected()?.id ?? null"
+                    (view)="onView($event)" (remove)="onRemove($event)" />
+  <app-panel title="Selected student">
+    <app-student-details [student]="selected()" />
+  </app-panel>
+  <app-footer text="Day 26 - Nested Components and Component Communication" />
+</main>

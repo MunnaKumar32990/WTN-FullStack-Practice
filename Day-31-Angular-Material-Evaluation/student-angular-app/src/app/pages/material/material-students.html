@@ -1,0 +1,63 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Students (Angular Material)</mat-card-title>
+    <mat-card-subtitle>{{ total() }} student(s) - sortable, filterable table</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p>
+      <mat-form-field appearance="outline">
+        <mat-label>Filter by name or email</mat-label>
+        <input matInput [(ngModel)]="filterText" (ngModelChange)="applyFilter()"
+               placeholder="e.g. priya" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Department</mat-label>
+        <mat-select [(ngModel)]="department" (ngModelChange)="applyFilter()">
+          <mat-option value="ALL">All departments</mat-option>
+          <mat-option value="CSE">CSE</mat-option>
+          <mat-option value="ECE">ECE</mat-option>
+          <mat-option value="MECH">MECH</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button mat-flat-button color="primary" (click)="restore()">Restore list</button>
+    </p>
+    <table mat-table [dataSource]="dataSource" matSort>
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+        <td mat-cell *matCellDef="let s">{{ s.id }}</td>
+      </ng-container>
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+        <td mat-cell *matCellDef="let s">{{ s.name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="department">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+        <td mat-cell *matCellDef="let s">{{ s.department }}</td>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let s">{{ s.email }}</td>
+      </ng-container>
+      <ng-container matColumnDef="marks">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Marks</th>
+        <td mat-cell *matCellDef="let s">{{ s.marks }}</td>
+      </ng-container>
+      <ng-container matColumnDef="grade">
+        <th mat-header-cell *matHeaderCellDef>Grade</th>
+        <td mat-cell *matCellDef="let s">{{ grade(s) }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let s">
+          <button mat-button color="warn" (click)="confirmDelete(s)">Delete</button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="columns.length">No students match the filter.</td>
+      </tr>
+    </table>
+    <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10]" showFirstLastButtons />
+  </mat-card-content>
+</mat-card>

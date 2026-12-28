@@ -1,0 +1,12 @@
+<section class="card">
+  <h2>Student Details</h2>
+  @if (student(); as s) {
+    <dl>
+      <div><dt>ID</dt><dd>{{ s.id }}</dd></div>
+      <div><dt>Name</dt><dd>{{ s.name }}</dd></div>
+      <div><dt>Department</dt><dd>{{ s.department }}</dd></div>
+      <div><dt>Email</dt><dd>{{ s.email }}</dd></div>
+      <div><dt>Marks</dt><dd>{{ s.marks }} (Grade {{ grade() }}, {{ result() }})</dd></div>
+    </dl>
+  } @else { <p>Select a student to see the details.</p> }
+</section>

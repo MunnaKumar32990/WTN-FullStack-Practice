@@ -1,0 +1,40 @@
+<section>
+  <h2>Students (REST API)</h2>
+  @if (loading()) { <p>Loading students...</p> }
+  @else if (error()) {
+    <div class="card"><p class="error">{{ error() }}</p>
+    <button type="button" (click)="load()">Retry</button></div>
+  } @else {
+    <section class="card">
+      <label for="search">Search students</label>
+      <input id="search" type="text" [(ngModel)]="searchText"
+             placeholder="Search by name or department" />
+      <span class="muted"> {{ filtered().length }} found</span>
+      @if (message()) { <p>{{ message() }}</p> }
+    </section>
+    <app-student-list [students]="filtered()" [selectedId]="selected()?.id ?? null"
+                      (view)="onView($event)" (remove)="onRemove($event)" />
+    @if (selected(); as s) {
+      <p><button type="button" class="secondary" (click)="startEdit(s)">Edit {{ s.name }}</button></p>
+    }
+    <app-panel [title]="editingId === null ? 'Add student' : 'Edit student'">
+      <form (ngSubmit)="submitForm()">
+        <label for="sname">Name</label>
+        <input id="sname" name="name" [(ngModel)]="form.name" required />
+        <label for="sdept">Department</label>
+        <select id="sdept" name="department" [(ngModel)]="form.department">
+          <option>CSE</option><option>ECE</option><option>EEE</option>
+          <option>MECH</option><option>CIVIL</option>
+        </select>
+        <label for="semail">Email</label>
+        <input id="semail" name="email" type="email" [(ngModel)]="form.email" required />
+        <label for="smarks">Marks</label>
+        <input id="smarks" name="marks" type="number" min="0" max="100" [(ngModel)]="form.marks" required />
+        <p><button type="submit">{{ editingId === null ? 'Create student' : 'Save changes' }}</button></p>
+      </form>
+    </app-panel>
+    <app-panel title="Selected student">
+      <app-student-details [student]="selected()" />
+    </app-panel>
+  }
+</section>

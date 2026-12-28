@@ -1,0 +1,47 @@
+<main class="page">
+  <app-header [title]="title()" subtitle="Day 28 - Angular Services and Dependency Injection" />
+  <section class="card search">
+    <label for="search">Search students</label>
+    <input id="search" #searchBox type="text" placeholder="Search by name or department"
+           [(ngModel)]="searchText" />
+    <button type="button" class="secondary" (click)="clearSearch()">Clear</button>
+    <button type="button" class="secondary" (click)="focusSearch()">Focus search</button>
+    <button type="button" (click)="restore()">Restore list</button>
+    <button type="button" (click)="addSample()">Add Kavya via service</button>
+    <p class="muted">{{ filtered().length }} student(s) found for "{{ searchText }}"</p>
+    @if (message()) { <p class="message">{{ message() }}</p> }
+  </section>
+  <app-panel title="Class summary">
+    <p>Today: {{ today | date: 'EEEE, dd MMMM yyyy' }} &middot;
+       Average: {{ averageMarks() | number: '1.1-1' }} marks
+       @if (topper(); as t) { &middot; Topper: {{ t.name | uppercase }} with {{ t.marks }} }</p>
+  </app-panel>
+  <app-student-list [students]="filtered()" [selectedId]="selected()?.id ?? null"
+                    (view)="onView($event)" (remove)="onRemove($event)" />
+  <app-panel title="Selected student">
+    <app-student-details [student]="selected()" />
+  </app-panel>
+  <app-panel title="Lifecycle methods">
+    <p>
+      <label for="lc-message">Message input</label>
+      <input id="lc-message" type="text" [(ngModel)]="lifecycleMessage" />
+      <button type="button" class="secondary" (click)="lifecycleCount.set(lifecycleCount() + 1)">Increment count input</button>
+      <button type="button" (click)="showLifecycle.set(!showLifecycle())">
+        {{ showLifecycle() ? 'Hide (destroy)' : 'Show (create)' }} demo
+      </button>
+    </p>
+    @if (showLifecycle()) {
+      <app-lifecycle-demo [message]="lifecycleMessage" [count]="lifecycleCount()"
+                          (destroyed)="onLifecycleDestroyed($event)">
+        <p class="muted">Projected content from the parent (ng-content).</p>
+      </app-lifecycle-demo>
+    }
+  </app-panel>
+  <app-panel title="Logger service">
+    @if (logger.entries().length) {
+      <ol>@for (entry of logger.entries(); track $index) { <li>{{ entry }}</li> }</ol>
+    } @else { <p class="muted">No log entries yet.</p> }
+    <button type="button" class="secondary" (click)="logger.clear()">Clear log</button>
+  </app-panel>
+  <app-footer text="Day 28 - Angular Services and Dependency Injection" />
+</main>

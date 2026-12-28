@@ -1,0 +1,26 @@
+Day 30 - Angular Forms
+=======================
+
+$ ng build
+main-JVJHGJHC.js    | main   | 383.85 kB | 98.94 kB transfer
+Initial total       |        | 384.78 kB | 99.88 kB transfer
+Application bundle generation complete.
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+src/app/validators/student-validators.spec.ts (2 tests)
+src/app/app.spec.ts (2 tests)
+Test Files  6 passed (6)
+Tests       11 passed (11)
+
+Register page (/register):
+Template-driven form: ngModel fields, touched error messages,
+submit disabled while invalid, reset button.
+Reactive form: FormGroup with required/minlength/email pattern
+and the custom marksRange validator; live status and value shown.
+Invalid examples: blank name, email "kavya.example",
+marks 150 -> "Marks must be between 0 and 100."
+Valid: Kavya Iyer / CSE / kavya@example.com / 85 ->
+"Registered through the reactive form with id 6." and the
+Registered successfully panel shows the new student.
+Validator tests: 0/85/100/blank pass; 150, -1 and "abc" fail.

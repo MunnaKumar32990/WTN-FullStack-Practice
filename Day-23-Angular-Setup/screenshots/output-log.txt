@@ -1,0 +1,53 @@
+Day 23 - Angular Overview and Angular CLI
+========================================
+
+$ ng version
+Angular CLI       : 22.3.2
+Angular           : 22.3.4
+Node.js           : 24.22.1
+Package Manager   : npm 10.9.4
+@angular/build    : 22.3.2
+@angular/cli      : 22.3.2
+
+$ ng new student-angular-app --standalone --routing=false --style=css --package-manager=npm
+CREATE student-angular-app/angular.json
+CREATE student-angular-app/package.json
+CREATE student-angular-app/src/main.ts
+CREATE student-angular-app/src/index.html
+CREATE student-angular-app/src/app/app.ts
+CREATE student-angular-app/src/app/app.html
+CREATE student-angular-app/src/app/app.css
+CREATE student-angular-app/src/app/app.config.ts
+- Installing packages (npm)...
+Packages installed successfully.
+
+$ ng build
+Initial chunk files | Names | Raw size | Estimated transfer size
+main-GZWKSPNO.js    | main  | 98.25 kB | 29.56 kB
+styles-5INURTSO.css | styles|  0 bytes |  0 bytes
+Initial total       |       | 98.25 kB | 29.56 kB
+Application bundle generation complete. [4.835 seconds]
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+src/app/app.spec.ts (2 tests)
+Test Files  1 passed (1)
+Tests       2 passed (2)
+
+$ ng serve --port 4200
+Application bundle generation complete.
+Watch mode enabled. Watching for file changes...
+Local:   http://localhost:4200/
+
+GET http://localhost:4200/        -> 200
+<title>Student Management System</title>
+GET http://localhost:4200/main.js -> 200
+
+Welcome page content:
+Student Management System
+Welcome, Munna Kumar
+Department : Computer Science and Engineering (Honors)
+University : KL University
+Programme  : B.Tech, graduating 2027
+Focus area : Backend engineering and AI integration
+Day 23 - Angular Overview and Angular CLI

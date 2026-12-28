@@ -1,0 +1,9 @@
+<section>
+  <h2>Students ({{ students.length }})</h2>
+  <div class="grid">
+    @for (student of students; track student.id) {
+      <app-student-card [student]="student" [selected]="student.id === selectedId"
+        (view)="view.emit($event)" (remove)="remove.emit($event)" />
+    } @empty { <p>No students match your search.</p> }
+  </div>
+</section>

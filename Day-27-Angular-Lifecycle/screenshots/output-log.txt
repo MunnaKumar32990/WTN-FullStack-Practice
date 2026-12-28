@@ -1,0 +1,28 @@
+Day 27 - Angular Lifecycle Methods
+===================================
+
+$ ng build
+main-K6BJ6M6K.js    | main   | 227.13 kB | 63.90 kB transfer
+Initial total       |        | 228.06 kB | 64.83 kB transfer
+Application bundle generation complete.
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+src/app/pipes/grade-pipe.spec.ts (1 test)
+src/app/components/lifecycle-demo/lifecycle-demo.spec.ts (1 test)
+src/app/app.spec.ts (2 tests)
+Test Files  3 passed (3)
+Tests       4 passed (4)
+
+Lifecycle log on first display:
+constructor - component created, inputs not set yet
+ngOnChanges - message: undefined -> "Hello lifecycle", count: undefined -> 0
+ngOnInit - inputs ready, starting the 1s timer
+ngAfterContentInit - projected content ready
+ngAfterContentChecked - projected content checked
+ngAfterViewInit - own view and children ready
+ngAfterViewChecked - own view checked
+Timer counts up every second; ngDoCheck calls counted separately.
+Editing the message or incrementing count adds ngOnChanges entries.
+Hide (destroy) -> "Lifecycle demo destroyed after N second(s);
+timer cleared in ngOnDestroy." Show creates a fresh component.

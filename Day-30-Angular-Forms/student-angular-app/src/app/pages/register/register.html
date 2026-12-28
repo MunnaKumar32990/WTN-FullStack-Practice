@@ -1,0 +1,70 @@
+<section>
+  <h2>Student Registration - Angular Forms</h2>
+  @if (message()) { <p class="card">{{ message() }}</p> }
+  @if (submitted(); as s) {
+    <app-panel title="Registered successfully">
+      <p>{{ s.id }} - {{ s.name }}, {{ s.department }}, {{ s.email }}, marks {{ s.marks }}</p>
+    </app-panel>
+  }
+
+  <app-panel title="Template-driven form">
+    <form #templateForm="ngForm" (ngSubmit)="submitTemplate()" novalidate>
+      <label for="t-name">Name</label>
+      <input id="t-name" name="name" required minlength="3"
+             [(ngModel)]="templateModel.name" #tName="ngModel" />
+      @if (tName.touched && tName.invalid) {
+        <p class="error">Name is required (at least 3 characters).</p>
+      }
+      <label for="t-dept">Department</label>
+      <select id="t-dept" name="department" required
+              [(ngModel)]="templateModel.department" #tDept="ngModel">
+        <option value="">Select department</option>
+        <option>CSE</option><option>ECE</option><option>EEE</option>
+        <option>MECH</option><option>CIVIL</option>
+      </select>
+      @if (tDept.touched && tDept.invalid) { <p class="error">Select a department.</p> }
+      <label for="t-email">Email</label>
+      <input id="t-email" name="email" type="email" required
+             pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+             [(ngModel)]="templateModel.email" #tEmail="ngModel" />
+      @if (tEmail.touched && tEmail.invalid) { <p class="error">Enter a valid email address.</p> }
+      <label for="t-marks">Marks</label>
+      <input id="t-marks" name="marks" type="number" required min="0" max="100"
+             [(ngModel)]="templateModel.marks" #tMarks="ngModel" />
+      @if (tMarks.touched && tMarks.invalid) { <p class="error">Marks must be between 0 and 100.</p> }
+      <p>
+        <button type="submit" [disabled]="templateForm.invalid">Register (template-driven)</button>
+        <button type="button" class="secondary" (click)="templateForm.resetForm()">Reset</button>
+      </p>
+    </form>
+  </app-panel>
+
+  <app-panel title="Reactive form">
+    <form [formGroup]="reactiveForm" (ngSubmit)="submitReactive()" novalidate>
+      <label for="r-name">Name</label>
+      <input id="r-name" formControlName="name" />
+      @if (fieldError('name')) { <p class="error">{{ fieldError('name') }}</p> }
+      <label for="r-dept">Department</label>
+      <select id="r-dept" formControlName="department">
+        <option value="">Select department</option>
+        <option>CSE</option><option>ECE</option><option>EEE</option>
+        <option>MECH</option><option>CIVIL</option>
+      </select>
+      @if (fieldError('department')) { <p class="error">{{ fieldError('department') }}</p> }
+      <label for="r-email">Email</label>
+      <input id="r-email" type="email" formControlName="email" />
+      @if (fieldError('email')) { <p class="error">{{ fieldError('email') }}</p> }
+      <label for="r-marks">Marks</label>
+      <input id="r-marks" type="number" formControlName="marks" />
+      @if (fieldError('marks')) { <p class="error">{{ fieldError('marks') }}</p> }
+      <p>
+        <button type="submit">Register (reactive)</button>
+        <button type="button" class="secondary"
+                (click)="reactiveForm.reset({ name: '', department: '', email: '', marks: null })">Reset</button>
+      </p>
+      <p class="muted">Form status: {{ reactiveForm.status }} &middot;
+         value: {{ reactiveForm.value.name || '-' }}, {{ reactiveForm.value.department || '-' }},
+         {{ reactiveForm.value.email || '-' }}, {{ reactiveForm.value.marks ?? '-' }}</p>
+    </form>
+  </app-panel>
+</section>

@@ -1,0 +1,8 @@
+<article class="card student-card" [class.selected]="selected()">
+  <h3>{{ student().name }}</h3>
+  <p>{{ student().department }} &middot; {{ student().email }}</p>
+  <p>Marks: <strong>{{ student().marks }}</strong>
+     <span [class]="gradeClass()">Grade {{ grade() }}</span></p>
+  <div class="bar"><div class="fill" [style.width]="barWidth()"></div></div>
+  <button type="button" (click)="view.emit(student())">View details</button>
+</article>

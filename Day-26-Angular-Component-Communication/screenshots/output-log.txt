@@ -1,0 +1,24 @@
+Day 26 - Nested Components and Component Communication
+=======================================================
+
+$ ng build
+main-N56A3R7C.js    | main   | 223.76 kB | 63.02 kB transfer
+Initial total       |        | 224.69 kB | 63.96 kB transfer
+Application bundle generation complete.
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+src/app/pipes/grade-pipe.spec.ts (1 test)
+src/app/app.spec.ts (2 tests)
+Test Files  2 passed (2)
+Tests       3 passed (3)
+
+Page behaviour:
+View details on a card -> details panel updates,
+message "Showing details for Priya Nair."
+Delete on a card -> card removed, message shown,
+details move to the next student if needed.
+Restore list -> all 5 students back.
+Focus search -> cursor jumps into the search box (ViewChild).
+Class summary and Selected student are projected into
+the reusable app-panel shell with ng-content.

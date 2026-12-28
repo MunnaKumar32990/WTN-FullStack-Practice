@@ -1,0 +1,18 @@
+<article class="card student-card" appHighlight="#fff7ed"
+         [ngClass]="{ selected: selected, topper: student.marks >= 95 }"
+         [ngStyle]="{ 'border-top': student.marks >= 90 ? '4px solid #16a34a' : '4px solid #d1d5db' }">
+  <h3>{{ student.name | uppercase }}</h3>
+  <p>{{ student.department }} &middot; {{ student.email }}</p>
+  <p>Marks: <strong>{{ student.marks }}</strong>
+     <span class="grade">{{ student.marks | grade }}</span></p>
+  @switch (grade()) {
+    @case ('A') { <p class="remark">Outstanding performance</p> }
+    @case ('B') { <p class="remark">Very good performance</p> }
+    @case ('C') { <p class="remark">Good performance</p> }
+    @default { <p class="remark">Keep working hard</p> }
+  }
+  <p class="muted">Enrolled {{ student.enrolledOn | date: 'dd MMM yyyy' }}
+     &middot; Fee {{ student.courseFee | currency: 'INR' : 'symbol' : '1.0-0' }}</p>
+  <button type="button" (click)="view.emit(student)">View details</button>
+  <button type="button" class="secondary" (click)="remove.emit(student)">Delete</button>
+</article>

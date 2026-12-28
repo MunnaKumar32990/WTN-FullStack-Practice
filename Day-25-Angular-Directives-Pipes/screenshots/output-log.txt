@@ -1,0 +1,22 @@
+Day 25 - Angular Directives and Pipes
+======================================
+
+$ ng build
+main-3BDOHGWT.js    | main   | 212.36 kB | 59.99 kB transfer
+Initial total       |        | 213.30 kB | 60.92 kB transfer
+Application bundle generation complete.
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+src/app/pipes/grade-pipe.spec.ts (1 test)
+src/app/app.spec.ts (2 tests)
+Test Files  2 passed (2)
+Tests       3 passed (3)
+
+Page content:
+Class average: 88.4 marks (88.4%) - Topper: PRIYA NAIR with 95
+Cards: name in UPPERCASE, grade pipe label such as
+"A (Excellent)", @switch remark, enrolled date and INR fee,
+hover highlight, green top border for 90+ marks.
+Details: titlecase name, percent marks, fullDate enrolment,
+INR currency fee and the record shown with the json pipe.

@@ -1,0 +1,20 @@
+<main class="page">
+  <app-header [title]="title()" subtitle="Day 25 - Angular Directives and Pipes" />
+  <section class="card search">
+    <div class="logo" [attr.aria-label]="imageAlt">{{ logoInitials }}</div>
+    <label for="search">Search students</label>
+    <input id="search" type="text" placeholder="Search by name or department"
+           [(ngModel)]="searchText" [disabled]="students.length === 0" />
+    <button type="button" class="secondary" (click)="clearSearch()">Clear</button>
+    <p class="muted">{{ filtered().length }} student(s) found for "{{ searchText }}"</p>
+  </section>
+  <section class="card summary">
+    <p>Today: {{ today | date: 'EEEE, dd MMMM yyyy' }} &middot;
+       Class average: {{ averageMarks() | number: '1.1-1' }} marks
+       ({{ averageMarks() / 100 | percent: '1.1-1' }}) &middot;
+       Topper: {{ topper().name | uppercase }} with {{ topper().marks }}</p>
+  </section>
+  <app-student-list [students]="filtered()" [selectedId]="selected()?.id ?? null" (view)="onView($event)" />
+  <app-student-details [student]="selected()" />
+  <app-footer text="Day 25 - Angular Directives and Pipes" />
+</main>

@@ -28,7 +28,16 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-20 | [Routing Transitions and NodeJS](Day-20-React-Routing-NodeJS/README.md) | Completed |
 | Day-21 | [React Evaluation and Backend Integration](Day-21-React-Backend-Integration/README.md) | Completed |
 | Day-22 | [TypeScript Fundamentals](Day-22-TypeScript-Fundamentals/README.md) | Completed |
-| Day-23 | Angular Overview and Angular CLI | Planned |
+| Day-23 | [Angular Overview and Angular CLI](Day-23-Angular-Setup/README.md) | Completed |
+| Day-24 | [Angular Components and Data Binding](Day-24-Angular-Components-Binding/README.md) | Completed |
+| Day-25 | [Angular Directives and Pipes](Day-25-Angular-Directives-Pipes/README.md) | Completed |
+| Day-26 | [Nested Components and Component Communication](Day-26-Angular-Component-Communication/README.md) | Completed |
+| Day-27 | [Angular Lifecycle Methods](Day-27-Angular-Lifecycle/README.md) | Completed |
+| Day-28 | [Angular Services and Dependency Injection](Day-28-Angular-Services-DI/README.md) | Completed |
+| Day-29 | [Angular Routing and REST API Integration](Day-29-Angular-Routing-REST/README.md) | Completed |
+| Day-30 | [Angular Forms](Day-30-Angular-Forms/README.md) | Completed |
+| Day-31 | [Angular Material and Angular Evaluation](Day-31-Angular-Material-Evaluation/README.md) | Completed |
+| Capstone | Capstone-Project | To be added |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`

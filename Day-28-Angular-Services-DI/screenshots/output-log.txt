@@ -1,0 +1,22 @@
+Day 28 - Angular Services and Dependency Injection
+====================================================
+
+$ ng build
+main-JALLBJUH.js    | main   | 229.55 kB | 64.43 kB transfer
+Initial total       |        | 230.49 kB | 65.37 kB transfer
+Application bundle generation complete.
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+src/app/app.spec.ts (2 tests)
+Test Files  4 passed (4)
+Tests       6 passed (6)
+
+Page behaviour:
+App subscribes to StudentService.students$ on startup;
+logger panel shows "App: subscribed to StudentService.students$".
+Add Kavya via service -> 6th card, log "added Kavya Iyer with id 6".
+Delete a card -> service removes it and logs the removal.
+Restore list -> original 5 students, restore logged.
+Service unit tests: search 'pri' -> Priya Nair, 'cse' -> 3,
+add id 6, remove, restore back to 5.

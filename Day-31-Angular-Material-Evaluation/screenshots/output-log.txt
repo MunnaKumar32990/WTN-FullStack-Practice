@@ -1,0 +1,31 @@
+Day 31 - Angular Material and Angular Evaluation
+==================================================
+
+$ npm install @angular/material @angular/cdk @angular/animations
+added 3 packages (@angular/material 22.3.5, @angular/cdk 22.3.5)
+
+$ ng build
+main-JI2GFFCA.js    | main   | 635.63 kB | 125.97 kB transfer
+Initial total       |        | 829.09 kB | 181.33 kB transfer
+Application bundle generation complete.
+Warning: bundle initial exceeded maximum budget.
+Budget 500.00 kB was not met by 329.09 kB (warning only,
+the build succeeds; Material adds the extra weight).
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+Test Files  6 passed (6)
+Tests       11 passed (11)
+
+$ ng serve --port 4200
+GET / -> 200
+GET /material -> 200
+GET /register -> 200
+GET /students -> 200
+<title>Student Management System</title>
+
+Material page (/material):
+Toolbar navigation, card with sortable/filterable/paginated
+student table (ID, name, department, email, marks, grade),
+department select filter, delete opens a confirmation dialog,
+snack-bar confirms deletion and restore.

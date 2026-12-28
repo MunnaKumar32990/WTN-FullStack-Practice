@@ -1,0 +1,4 @@
+.student-card.selected{outline:2px solid #b91c1c}
+.grade{border-radius:999px;padding:.15rem .6rem;font-size:.85rem;font-weight:bold}
+.grade-a{background:#dcfce7}.grade-b{background:#dbeafe}.grade-c{background:#fef9c3}.grade-d,.grade-e{background:#ffedd5}.grade-f{background:#fee2e2}
+.bar{height:8px;background:#e5e7eb;border-radius:999px;margin:.7rem 0}.fill{height:100%;background:#b91c1c;border-radius:999px}

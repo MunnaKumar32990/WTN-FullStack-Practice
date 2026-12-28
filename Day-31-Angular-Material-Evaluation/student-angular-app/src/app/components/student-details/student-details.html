@@ -1,0 +1,16 @@
+<section class="card">
+  <h2>Student Details</h2>
+  @if (student; as s) {
+    <dl>
+      <div><dt>ID</dt><dd>{{ s.id }}</dd></div>
+      <div><dt>Name</dt><dd>{{ s.name | titlecase }}</dd></div>
+      <div><dt>Department</dt><dd>{{ s.department }}</dd></div>
+      <div><dt>Email</dt><dd>{{ s.email | lowercase }}</dd></div>
+      <div><dt>Marks</dt><dd>{{ s.marks }} ({{ s.marks / 100 | percent: '1.1-1' }}) - Grade {{ s.marks | grade }}, {{ result() }}</dd></div>
+      <div><dt>Enrolled</dt><dd>{{ s.enrolledOn | date: 'fullDate' }}</dd></div>
+      <div><dt>Course fee</dt><dd>{{ s.courseFee | currency: 'INR' }}</dd></div>
+    </dl>
+    <h3>Record as JSON</h3>
+    <pre>{{ s | json }}</pre>
+  } @else { <p>Select a student to see the details.</p> }
+</section>

@@ -1,0 +1,31 @@
+Day 29 - Angular Routing and REST API Integration
+===================================================
+
+$ ng build
+main-7KSIUZKX.js    | main   | 363.76 kB | 95.45 kB transfer
+Initial total       |        | 364.69 kB | 96.39 kB transfer
+Application bundle generation complete.
+Output location: dist/student-angular-app
+
+$ ng test --watch=false
+Test Files  5 passed (5)
+Tests       9 passed (9)
+(StudentApi spec: GET maps studentId/studentName to id/name,
+POST sends backend field names, DELETE /students/6.)
+
+$ ng serve --port 4200
+GET / -> 200
+GET /students -> 200
+GET /courses -> 200
+GET /about -> 200
+GET /login -> 200
+GET /xyz -> 200   (SPA shell; router shows Page not found)
+
+API paths checked against a local server on port 8080:
+GET /api/students -> 200, 5 records
+GET /api/courses -> 200, course records
+GET /api/students/9999 -> 404
+
+With the backend stopped, the Students page shows:
+"Could not load students. Is the API gateway running at
+http://localhost:8080?" with a Retry button.
