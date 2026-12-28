@@ -1,0 +1,1 @@
+{"description":"TypeScript fundamentals exercises for the Student Management System","devDependencies":{"@types/node":"^26.6.12","typescript":"^5.9.3"},"name":"typescript-exercises","private":true,"scripts":{"build":"tsc","dev":"tsc && node dist/main.js","start":"node dist/main.js","typecheck":"tsc --noEmit"},"version":"1.0.0"}

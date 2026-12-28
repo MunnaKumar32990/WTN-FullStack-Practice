@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="764" viewBox="0 0 920 764">
+<rect width="920" height="764" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 22 - Basic Types and Functions</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">$ npm start  (node dist/main.js)</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3">== 01. Basic types ==</text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">Student #1: Munna Kumar, marks 92.5, enrolled: true</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">Subjects: Java, Spring Boot, React</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">Subject marks: 92, 90, 95</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">KL University, graduating 2027</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3">any value now holds: 42</text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3">unknown narrowed to string: PRIYA NAIR</text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3">Mentor: Dr. Sharma</text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">Total of subject marks: 277</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">Grade for 92.5: A</text>
+<text x="36" y="422" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="448" font-family="monospace" font-size="16" fill="#e6edf3">== 02. Functions ==</text>
+<text x="36" y="474" font-family="monospace" font-size="16" fill="#e6edf3">Percentage 277/300: 92.33%</text>
+<text x="36" y="500" font-family="monospace" font-size="16" fill="#e6edf3">Munna Kumar (CSE)</text>
+<text x="36" y="526" font-family="monospace" font-size="16" fill="#e6edf3">Ananya Sharma</text>
+<text x="36" y="552" font-family="monospace" font-size="16" fill="#e6edf3">Welcome, Priya Nair!</text>
+<text x="36" y="578" font-family="monospace" font-size="16" fill="#e6edf3">Hello, Rahul Verma!</text>
+<text x="36" y="604" font-family="monospace" font-size="16" fill="#e6edf3">Average of 90, 80, 70: 80.00</text>
+<text x="36" y="630" font-family="monospace" font-size="16" fill="#e6edf3">isPass(92.5) = true, isPass(40) = false</text>
+<text x="36" y="656" font-family="monospace" font-size="16" fill="#e6edf3">Formatted: 92.5 marks | 88.0 marks</text>
+<text x="36" y="682" font-family="monospace" font-size="16" fill="#e6edf3">Looking up student by id 3</text>
+<text x="36" y="708" font-family="monospace" font-size="16" fill="#e6edf3">Looking up student by name &quot;Priya Nair&quot;</text>
+</svg>

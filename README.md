@@ -27,7 +27,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-19 | [Context API and React Router](Day-19-React-Router-Context/README.md) | Completed |
 | Day-20 | [Routing Transitions and NodeJS](Day-20-React-Routing-NodeJS/README.md) | Completed |
 | Day-21 | [React Evaluation and Backend Integration](Day-21-React-Backend-Integration/README.md) | Completed |
-| Day-22 | TypeScript Fundamentals | Planned |
+| Day-22 | [TypeScript Fundamentals](Day-22-TypeScript-Fundamentals/README.md) | Completed |
+| Day-23 | Angular Overview and Angular CLI | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`

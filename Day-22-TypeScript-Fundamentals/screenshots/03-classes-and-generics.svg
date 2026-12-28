@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="582" viewBox="0 0 920 582">
+<rect width="920" height="582" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 22 - Classes and Generics</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">== 04. Classes ==</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3">#1 Munna Kumar (CSE) - 92.5 marks, Pass</text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3">After update: #1 Munna Kumar (CSE) - 94 marks, Pass</text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">Setter rejected invalid marks: Marks must be between 0 and 100, got 150</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">#6 Kavya Iyer (CSE) - 89 marks, Pass | Thesis: Event-driven microservices | Contact: kavya@example.com</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">I am Dr. Sharma, a teacher.</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">Pass marks for every student: 50</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3">== 05. Generics ==</text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3">First student: Munna Kumar</text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">First course: Java Programming</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">ApiResponse&lt;Student[]&gt;: success=true, count=5</text>
+<text x="36" y="422" font-family="monospace" font-size="16" fill="#e6edf3">ApiResponse&lt;Course&gt;: TypeScript</text>
+<text x="36" y="448" font-family="monospace" font-size="16" fill="#e6edf3">Repository size: 2</text>
+<text x="36" y="474" font-family="monospace" font-size="16" fill="#e6edf3">findById(3): Priya Nair</text>
+<text x="36" y="500" font-family="monospace" font-size="16" fill="#e6edf3">remove(1): true, size now 1</text>
+<text x="36" y="526" font-family="monospace" font-size="16" fill="#e6edf3">pick(priya, &quot;email&quot;): priya@example.com</text>
+</svg>

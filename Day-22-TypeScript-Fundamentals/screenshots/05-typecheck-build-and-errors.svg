@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="608" viewBox="0 0 920 608">
+<rect width="920" height="608" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 22 - Typecheck, Build and Type Errors</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">$ npm run typecheck   (tsc --noEmit, strict mode)</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3">No errors - all 7 source files type-check cleanly</text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">$ npm run build       (tsc)</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">dist/01-types.js  dist/02-functions.js  dist/03-interfaces.js</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">dist/04-classes.js  dist/05-generics.js  dist/06-advanced.js</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">dist/main.js</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3">$ npx tsc --noEmit --strict type-error.ts   (examples/type-error-demo.md)</text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3">error TS2322: Type &#x27;string&#x27; is not assignable to type &#x27;number&#x27;.</text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">error TS2322: Type &#x27;number&#x27; is not assignable to type &#x27;string&#x27;.</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">error TS2741: Property &#x27;marks&#x27; is missing in type</text>
+<text x="36" y="422" font-family="monospace" font-size="16" fill="#e6edf3">  &#x27;{ studentId: number; studentName: string; }&#x27;</text>
+<text x="36" y="448" font-family="monospace" font-size="16" fill="#e6edf3">  but required in type &#x27;Student&#x27;.</text>
+<text x="36" y="474" font-family="monospace" font-size="16" fill="#e6edf3">error TS2345: Argument of type &#x27;string&#x27; is not assignable</text>
+<text x="36" y="500" font-family="monospace" font-size="16" fill="#e6edf3">  to parameter of type &#x27;number&#x27;.</text>
+<text x="36" y="526" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="552" font-family="monospace" font-size="16" fill="#e6edf3">4 mistakes caught at compile time, before running anything.</text>
+</svg>

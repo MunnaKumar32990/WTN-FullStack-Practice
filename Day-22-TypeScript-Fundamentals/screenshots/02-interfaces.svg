@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="452" viewBox="0 0 920 452">
+<rect width="920" height="452" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 22 - Interfaces: Student and Course</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">== 03. Interfaces ==</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3">#1 Munna Kumar - CSE, 92.5 marks</text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3">#2 Ananya Sharma - ECE, 88 marks</text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">#3 Priya Nair - CSE, 95 marks</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">#4 Rahul Verma - MECH, 76.5 marks</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">#5 Sneha Reddy - CSE, 90 marks</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">Munna Kumar is enrolled in courses 1, 2, 4</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3">Course 1: Java Programming (4 credits, Dr. Sharma)</text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3">Course 2: Spring Boot (4 credits, To be announced)</text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3">Course 3: React (3 credits, To be announced)</text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">Course 4: TypeScript (3 credits, To be announced)</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">Topper: Priya Nair with 95 marks</text>
+</svg>

@@ -1,0 +1,94 @@
+Day 22 - TypeScript Fundamentals output log
+
+$ cd typescript-exercises && npm install
+added 1 package (typescript) + @types/node as dev dependencies
+
+$ npm run typecheck
+> tsc --noEmit
+(no errors, strict mode)
+
+$ npm run build
+> tsc
+dist/ contains 01-types.js ... 06-advanced.js and main.js
+
+$ npm start
+
+TypeScript Fundamentals - Student Management System
+== 01. Basic types ==
+Student #1: Munna Kumar, marks 92.5, enrolled: true
+Subjects: Java, Spring Boot, React
+Subject marks: 92, 90, 95
+KL University, graduating 2027
+any value now holds: 42
+unknown narrowed to string: PRIYA NAIR
+Mentor: Dr. Sharma
+Total of subject marks: 277
+Grade for 92.5: A
+
+== 02. Functions ==
+Percentage 277/300: 92.33%
+Munna Kumar (CSE)
+Ananya Sharma
+Welcome, Priya Nair!
+Hello, Rahul Verma!
+Average of 90, 80, 70: 80.00
+isPass(92.5) = true, isPass(40) = false
+Formatted: 92.5 marks | 88.0 marks
+Looking up student by id 3
+Looking up student by name "Priya Nair"
+
+== 03. Interfaces ==
+#1 Munna Kumar - CSE, 92.5 marks
+#2 Ananya Sharma - ECE, 88 marks
+#3 Priya Nair - CSE, 95 marks
+#4 Rahul Verma - MECH, 76.5 marks
+#5 Sneha Reddy - CSE, 90 marks
+Munna Kumar is enrolled in courses 1, 2, 4
+Course 1: Java Programming (4 credits, Dr. Sharma)
+Course 2: Spring Boot (4 credits, To be announced)
+Course 3: React (3 credits, To be announced)
+Course 4: TypeScript (3 credits, To be announced)
+Topper: Priya Nair with 95 marks
+
+== 04. Classes ==
+#1 Munna Kumar (CSE) - 92.5 marks, Pass
+After update: #1 Munna Kumar (CSE) - 94 marks, Pass
+Setter rejected invalid marks: Marks must be between 0 and 100, got 150
+#6 Kavya Iyer (CSE) - 89 marks, Pass | Thesis: Event-driven microservices | Contact: kavya@example.com
+I am Dr. Sharma, a teacher.
+Pass marks for every student: 50
+
+== 05. Generics ==
+First student: Munna Kumar
+First course: Java Programming
+ApiResponse<Student[]>: success=true, count=5
+ApiResponse<Course>: TypeScript
+Repository size: 2
+findById(3): Priya Nair
+remove(1): true, size now 1
+pick(priya, "email"): priya@example.com
+
+== 06. Advanced types ==
+Department.CSE = CSE
+Grade.A = 5, Grade[5] = A
+Numeric id 3
+Text id "STU-003"
+Tuple entry: TypeScript -> 95
+Result literal: Pass
+Loaded 5 students
+Failed: Gateway unavailable
+Type guard confirmed a Student: Munna Kumar
+isStudent("not a student") = false
+Partial update: {"marks":96}
+Pick summary: {"studentId":3,"studentName":"Priya Nair","marks":95}
+Omit new student (no id yet): Kavya Iyer
+Record counts: CSE=3, ECE=1, MECH=1
+Readonly student: Munna Kumar (properties cannot be reassigned)
+
+All exercises completed.
+
+$ npx tsc --noEmit --strict type-error.ts  (snippet in examples/type-error-demo.md)
+type-error.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.
+type-error.ts(2,7): error TS2322: Type 'number' is not assignable to type 'string'.
+type-error.ts(10,7): error TS2741: Property 'marks' is missing in type '{ studentId: number; studentName: string; }' but required in type 'Student'.
+type-error.ts(20,40): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.

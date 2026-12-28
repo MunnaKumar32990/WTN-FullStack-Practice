@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="608" viewBox="0 0 920 608">
+<rect width="920" height="608" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 22 - Advanced Types</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">== 06. Advanced types ==</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3">Department.CSE = CSE</text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3">Grade.A = 5, Grade[5] = A</text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">Numeric id 3</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">Text id &quot;STU-003&quot;</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">Tuple entry: TypeScript -&gt; 95</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">Result literal: Pass</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3">Loaded 5 students</text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3">Failed: Gateway unavailable</text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3">Type guard confirmed a Student: Munna Kumar</text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">isStudent(&quot;not a student&quot;) = false</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">Partial update: {&quot;marks&quot;:96}</text>
+<text x="36" y="422" font-family="monospace" font-size="16" fill="#e6edf3">Pick summary: {&quot;studentId&quot;:3,&quot;studentName&quot;:&quot;Priya Nair&quot;,&quot;marks&quot;:95}</text>
+<text x="36" y="448" font-family="monospace" font-size="16" fill="#e6edf3">Omit new student (no id yet): Kavya Iyer</text>
+<text x="36" y="474" font-family="monospace" font-size="16" fill="#e6edf3">Record counts: CSE=3, ECE=1, MECH=1</text>
+<text x="36" y="500" font-family="monospace" font-size="16" fill="#e6edf3">Readonly student: Munna Kumar (properties cannot be reassigned)</text>
+<text x="36" y="526" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="552" font-family="monospace" font-size="16" fill="#e6edf3">All exercises completed.</text>
+</svg>
