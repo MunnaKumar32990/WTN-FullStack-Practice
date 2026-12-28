@@ -1,0 +1,43 @@
+Day 21 - React Evaluation and Backend Integration
+==================================================
+
+API client checks (local HTTP server on port 8080 serving
+/api/students and /api/courses, same paths the gateway uses)
+-----------------------------------------------------------
+API_BASE_URL = http://localhost:8080/api
+PASS GET /students returns 5 records (5)
+PASS GET /students/3 is Priya Nair
+PASS GET /students/9999 -> ApiError 404 (404: Student 9999 not found)
+PASS GET /courses returns 6 records
+PASS toStudent maps backend fields
+PASS toCourse maps backend fields
+PASS search pri -> Priya only
+PASS search cse -> 3
+8 passed, 0 failed
+
+Backend-down check (server stopped, same client)
+------------------------------------------------
+PASS backend down -> ApiError status 0: Could not reach the
+backend at http://localhost:8080/api. Check that the gateway
+and services are running.
+
+Build and lint
+--------------
+npm run build: 60 modules transformed, built in 333ms,
+JS 282.29 kB (gzip 88.04 kB), CSS 6.66 kB
+npm run lint: 0 warnings, 0 errors (40 files)
+
+Dev server (Vite, http://localhost:5173)
+----------------------------------------
+GET /                -> 200, title Student Management System
+GET /students        -> 200
+GET /students/3      -> 200
+GET /students/new    -> 200
+GET /students/3/edit -> 200
+GET /courses         -> 200
+GET /courses/3       -> 200
+GET /about           -> 200
+GET /login           -> 200
+
+Full-stack run (backend + frontend together) is described in
+the Day 21 README run order.

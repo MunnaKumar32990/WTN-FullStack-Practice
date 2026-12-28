@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="582" viewBox="0 0 920 582">
+<rect width="920" height="582" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 21 - CRUD and Search from the Frontend</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">UI action              API call</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3">---------------------  -----------------------------------</text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3">Student list           GET    /api/students</text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">Student detail         GET    /api/students/{id}</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">Subject marks          GET    /api/marks/student/{id}</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">Register student       POST   /api/students      -&gt; 201</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">Edit student           PUT    /api/students/{id} -&gt; 200</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3">Delete student         DELETE /api/students/{id} -&gt; 204</text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3">Course list / detail   GET    /api/courses[/{id}]</text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">Duplicate email on register/edit -&gt; 409 shown in the form.</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">Invalid data -&gt; 400 shown in the form.</text>
+<text x="36" y="422" font-family="monospace" font-size="16" fill="#e6edf3">Search filters the loaded records by name/department:</text>
+<text x="36" y="448" font-family="monospace" font-size="16" fill="#e6edf3">pri -&gt; 1 student, cse -&gt; 3 students, xyz -&gt; no match.</text>
+<text x="36" y="474" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="500" font-family="monospace" font-size="16" fill="#e6edf3">Local state changes only after the API succeeds, using</text>
+<text x="36" y="526" font-family="monospace" font-size="16" fill="#e6edf3">the record the backend returned.</text>
+</svg>

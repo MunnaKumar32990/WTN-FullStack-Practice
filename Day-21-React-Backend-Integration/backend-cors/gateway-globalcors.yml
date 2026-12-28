@@ -1,0 +1,19 @@
+# Add this block to the Day 12 api-gateway application.yml,
+# under spring.cloud.gateway (next to routes), then restart
+# the gateway. It lets the browser frontend on the Vite dev
+# server origin call the gateway APIs.
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
