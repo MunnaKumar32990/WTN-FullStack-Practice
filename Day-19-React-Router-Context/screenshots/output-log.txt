@@ -1,0 +1,51 @@
+Day 19 - Context API and React Router - run log
+
+Environment: Node v24.22.1, npm 10.9.4, Vite v8.4.6, React 19,
+react-router-dom 7.18.8
+
+Auth logic (src/utils/auth.js, run with Node):
+  valid login        -> no errors
+  blank name         -> Name is required.
+  blank email        -> Email is required.
+  munna.example      -> Enter a valid email address.
+  role "teacher"     -> Select a role.
+  createUser         -> trims name, lower-cases email
+                        Munna Kumar / munna@example.com / admin
+  parseStoredUser    -> saved user round-trips; missing or
+                        malformed text returns null
+  filter "pri"       -> [Priya Nair]
+  courses            -> 6 records, Java Programming first
+  10/10 cases passed
+
+Routing and context in the app:
+  BrowserRouter -> wraps the app in src/main.jsx
+  AuthProvider  -> context value { user, isLoggedIn, login,
+                   logout }; user persisted in localStorage
+                   under "student-app-user"
+  Routes        -> / Home, /students protected, /courses,
+                   /about, /login, * NotFound, all inside
+                   the Layout route (Header, Outlet, Footer)
+  NavLink       -> header navigation with active highlighting
+  ProtectedRoute-> guests redirected to /login with the
+                   intended page in navigation state, and
+                   returned there after login
+
+npm install   -> added 27 packages; react-router-dom added
+                 4 packages
+npm run build -> 48 modules transformed, built in 385ms
+                 dist/index.html 0.47 kB,
+                 JS 270.50 kB (gzip 85.53 kB)
+npm run lint  -> 0 warnings, 0 errors (27 files)
+npm run dev   -> VITE v8.4.6 ready in 226 ms,
+                 http://localhost:5173/
+  GET /             -> 200, <title>Student Management System</title>
+  GET /students     -> 200 (dev server SPA fallback)
+  GET /courses      -> 200
+  GET /about        -> 200
+  GET /login        -> 200
+  GET /no-such-page -> 200 (app shows the NotFound page)
+  GET /src/App.jsx -> 200
+  GET /src/context/AuthContext.jsx -> 200
+  GET /src/components/ProtectedRoute.jsx -> 200
+  GET /src/pages/LoginPage.jsx -> 200
+  GET /src/pages/StudentsPage.jsx -> 200
