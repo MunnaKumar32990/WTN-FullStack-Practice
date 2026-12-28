@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="268" viewBox="0 0 920 268">
+<rect width="920" height="268" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 15 - Student Search (lifted state in App)</text>
+<text x="36" y="110" font-family="monospace" font-size="17" fill="#e6edf3">Search &quot;pri&quot;  -&gt; 1 student found:  Priya Nair (CSE, 95, Grade A)</text><text x="36" y="136" font-family="monospace" font-size="17" fill="#e6edf3">Search &quot;cse&quot;  -&gt; 3 students found: Munna Kumar, Priya Nair, Sneha Reddy</text><text x="36" y="162" font-family="monospace" font-size="17" fill="#e6edf3">Search &quot;xyz&quot;  -&gt; 0 students found: &quot;No students match your search.&quot;</text><text x="36" y="188" font-family="monospace" font-size="17" fill="#e6edf3">Search &quot;&quot;     -&gt; 5 students found: all records</text><text x="36" y="214" font-family="monospace" font-size="17" fill="#e6edf3"></text><text x="36" y="240" font-family="monospace" font-size="17" fill="#e6edf3">searchText state lives in App; StudentSearch receives value +</text><text x="36" y="266" font-family="monospace" font-size="17" fill="#e6edf3">onSearchChange as props, StudentList receives the filtered list.</text>
+</svg>

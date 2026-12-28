@@ -1,0 +1,38 @@
+Day 15 - React Props and State - run log
+
+Environment: Node v24.22.1, npm 10.9.4, Vite v8.4.6, React 19
+
+Marks logic (src/utils/marks.js, run with Node):
+  grade boundaries 100/90 -> A, 89.9/80 -> B, 79.9/70 -> C,
+                   60 -> D, 50 -> E, 49.9/0 -> F
+  pass boundary    50 -> Pass, 49.9 -> Fail
+  90/80/70         -> total 240 / 300, 80%, grade B, Pass
+  blank/95/blank   -> 1 subject counted, 95%, grade A
+  all blank        -> no result, prompt shown
+  40/45/35         -> 40%, grade F, Fail
+
+StudentCard props (grade derived from marks):
+  Munna Kumar    92.5  Grade A (Pass)
+  Ananya Sharma  88    Grade B (Pass)
+  Priya Nair     95    Grade A (Pass)
+  Rahul Verma    76.5  Grade C (Pass)
+  Sneha Reddy    90    Grade A (Pass)
+
+Student search (filter by name or department):
+  search "pri" -> Priya Nair (1 student found)
+  search "cse" -> Munna Kumar, Priya Nair, Sneha Reddy (3 found)
+  search "xyz" -> no students, "No students match your search."
+  search ""    -> all 5 students
+
+npm install  -> packages installed
+npm run build -> 28 modules transformed, built in 225ms
+                 dist/index.html 0.47 kB, JS 224.45 kB (gzip 70.05 kB)
+npm run lint  -> 0 warnings, 0 errors (14 files)
+npm run dev   -> VITE v8.4.6 ready in 257 ms, http://localhost:5173/
+  GET / -> 200, <title>Student Management System</title>
+  GET /src/App.jsx -> 200
+  GET /src/components/Counter.jsx -> 200
+  GET /src/components/MarksCalculator.jsx -> 200
+  GET /src/components/StudentSearch.jsx -> 200
+  GET /src/components/StudentCard.jsx -> 200
+  GET /src/utils/marks.js -> 200

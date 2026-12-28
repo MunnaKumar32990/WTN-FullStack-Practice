@@ -20,7 +20,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-12 | [GenAI and Backend Mini-Project](Day-12-Backend-Mini-Project/README.md) | Completed |
 | Day-13 | [Introduction to React and Project Setup](Day-13-React-Setup/README.md) | Completed |
 | Day-14 | [React Components and JSX](Day-14-React-Components/README.md) | Completed |
-| Day-15 | React Props and State | Planned |
+| Day-15 | [React Props and State](Day-15-React-Props-State/README.md) | Completed |
+| Day-16 | React Events, Refs and Lifecycle | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`
