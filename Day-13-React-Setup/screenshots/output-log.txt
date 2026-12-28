@@ -1,0 +1,45 @@
+Day 13 - Introduction to React and Project Setup
+Output log
+
+$ node --version
+v24.22.1
+$ npm --version
+10.9.4
+
+$ npm create vite@latest student-react-app -- --template react
+create-vite v9.4.2
+Scaffolding project in student-react-app...
+Done. Now run:
+  cd student-react-app
+  npm install
+  npm run dev
+
+$ npm install
+added 24 packages
+(react 19.3.1, react-dom 19.3.1, vite 8.4.5, @vitejs/plugin-react 6.3.1)
+
+$ npm run dev
+VITE v8.4.6  ready in 240 ms
+Local: http://localhost:5173/
+
+GET http://localhost:5173/                            -> 200
+<title>Student Management System</title>
+GET http://localhost:5173/src/App.jsx                 -> 200
+GET http://localhost:5173/src/components/Welcome.jsx  -> 200
+
+Welcome component renders:
+  Welcome, Munna Kumar
+  Department: Computer Science and Engineering (Honors)
+  University: KL University
+  Programme: B.Tech, graduating 2027
+
+$ npm run build
+vite v8.4.6 building client environment for production...
+18 modules transformed.
+dist/index.html                 0.47 kB | gzip:  0.30 kB
+dist/assets/index-DE2-oR5n.css  2.33 kB | gzip:  0.98 kB
+dist/assets/index-DlbssHnj.js 219.62 kB | gzip: 68.78 kB
+built in 237ms
+
+$ npm run lint
+Found 0 warnings and 0 errors.

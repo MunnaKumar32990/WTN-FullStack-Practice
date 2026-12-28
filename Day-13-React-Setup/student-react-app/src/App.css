@@ -1,0 +1,55 @@
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: left;
+}
+
+.app-header h1 {
+  margin: 0 0 8px;
+}
+
+.app-header p {
+  margin: 0 0 28px;
+}
+
+.welcome-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.welcome-card h2 {
+  margin-top: 0;
+}
+
+.welcome-subtitle {
+  margin-bottom: 20px;
+}
+
+.student-details {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.student-details div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+}
+
+.student-details dt {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.student-details dd {
+  margin: 0;
+}
+
+.app-footer {
+  margin-top: 28px;
+  font-size: 15px;
+}

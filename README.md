@@ -18,7 +18,8 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-10 | [Circuit Breaker using Resilience4J](Day-10-Resilience4J-Circuit-Breaker/README.md) | Completed |
 | Day-11 | [Event-Driven Microservices using Apache Kafka](Day-11-Kafka-Event-Driven/README.md) | Completed |
 | Day-12 | [GenAI and Backend Mini-Project](Day-12-Backend-Mini-Project/README.md) | Completed |
-| Day-13 | Introduction to React and Project Setup | Planned |
+| Day-13 | [Introduction to React and Project Setup](Day-13-React-Setup/README.md) | Completed |
+| Day-14 | React Components and JSX | Planned |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`
