@@ -37,7 +37,7 @@ Daily hands-on lab practice for **Wipro TalentNext**, maintained day by day.
 | Day-29 | [Angular Routing and REST API Integration](Day-29-Angular-Routing-REST/README.md) | Completed |
 | Day-30 | [Angular Forms](Day-30-Angular-Forms/README.md) | Completed |
 | Day-31 | [Angular Material and Angular Evaluation](Day-31-Angular-Material-Evaluation/README.md) | Completed |
-| Capstone | Capstone-Project | To be added |
+| Capstone | [Folio — Library Management System](Capstone-Project/README.md) | Completed |
 
 Each day's folder contains the source code, a README with run instructions and
 expected output, Postman requests where applicable, and a `screenshots/`
