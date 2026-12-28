@@ -1,0 +1,38 @@
+Day 18 - Higher Order Components and Render Props - run log
+
+Environment: Node v24.22.1, npm 10.9.4, Vite v8.4.6, React 19
+
+Student logic (src/utils/students.js + data, run with Node):
+  filter "pri" -> [Priya Nair]
+  filter "cse" -> 3 students
+  filter ""    -> 5 students
+  filter "xyz" -> 0 students
+  topper       -> Priya Nair 95
+  log entry    -> StudentCard rendered with props
+                  {"name":"Priya Nair","department":"CSE",
+                   "email":"priya@example.com","marks":95,
+                   "isSelected":false}
+  6/6 cases passed
+
+Patterns in the app:
+  withLogger   -> HOC in src/hoc/withLogger.jsx; wraps
+                  StudentCard once in StudentList, logs props
+                  to the console and, through onLog, to the
+                  on-screen panel (latest 12 entries)
+  provider     -> StudentDataProvider render prop; children
+                  as a function receives students, loading,
+                  search, setSearch, filtered and topper
+  useStudents  -> custom hook holding the load/search/filter
+                  logic that the provider shares
+
+npm install   -> added 27 packages
+npm run build -> 31 modules transformed, built in 232ms
+                 dist/index.html 0.47 kB, JS 225.89 kB (gzip 70.67 kB)
+npm run lint  -> 0 warnings, 0 errors (17 files)
+npm run dev   -> VITE v8.4.6 ready in 316 ms, http://localhost:5173/
+  GET / -> 200, <title>Student Management System</title>
+  GET /src/App.jsx -> 200
+  GET /src/hoc/withLogger.jsx -> 200
+  GET /src/components/StudentDataProvider.jsx -> 200
+  GET /src/hooks/useStudents.js -> 200
+  GET /src/components/LoggerPanel.jsx -> 200
