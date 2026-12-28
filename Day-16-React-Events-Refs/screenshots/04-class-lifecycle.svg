@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="316" viewBox="0 0 920 316">
+<rect width="920" height="316" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 16 - Class component lifecycle log</text>
+<text x="36" y="110" font-family="monospace" font-size="17" fill="#e6edf3">constructor: state initialised</text><text x="36" y="136" font-family="monospace" font-size="17" fill="#e6edf3">componentDidMount: mounted, timer started</text><text x="36" y="162" font-family="monospace" font-size="17" fill="#e6edf3">componentDidUpdate: count 0 -&gt; 1</text><text x="36" y="188" font-family="monospace" font-size="17" fill="#e6edf3">componentDidUpdate: count 1 -&gt; 2</text><text x="36" y="214" font-family="monospace" font-size="17" fill="#e6edf3"></text><text x="36" y="240" font-family="monospace" font-size="17" fill="#e6edf3">Hide panel  -&gt; componentWillUnmount: timer cleared</text><text x="36" y="266" font-family="monospace" font-size="17" fill="#e6edf3">Show panel  -&gt; fresh mount, constructor log again</text><text x="36" y="292" font-family="monospace" font-size="17" fill="#e6edf3"></text><text x="36" y="318" font-family="monospace" font-size="17" fill="#e6edf3">Hooks equivalent: useState + useEffect with cleanup.</text>
+</svg>

@@ -1,0 +1,43 @@
+Day 16 - React Events, Refs and Lifecycle - run log
+
+Environment: Node v24.22.1, npm 10.9.4, Vite v8.4.6, React 19
+
+Student filter and tab title (src/utils/students.js, run with Node):
+  filter "pri"  -> Priya Nair
+  filter "CSE"  -> 3 students
+  filter "  "   -> all 5 students
+  filter "xyz"  -> 0 students
+  title 5, ""   -> 5 students - Student Management System
+  title 1, "pri" -> 1 student for "pri" - Student Management System
+  title 0, "xyz" -> 0 students for "xyz" - Student Management System
+
+Enquiry validation (src/utils/enquiry.js, run with Node):
+  name + message -> valid
+  blank name     -> "Please enter your name."
+  blank message  -> "Please enter a message."
+
+Events, refs and effects in the app:
+  click View details -> selected student in the details panel
+  change search      -> list filters, previous search shown
+  submit enquiry     -> preventDefault, validation, enquiry listed
+  Focus search box   -> searchInputRef.current.focus()
+  useEffect load     -> "Loading students..." then 5 cards,
+                        Reload students runs it again,
+                        cleanup clears the timer
+  useEffect title    -> tab title follows the search result
+  class lifecycle    -> constructor / componentDidMount /
+                        componentDidUpdate log on screen,
+                        componentWillUnmount clears the timer
+
+npm install   -> packages installed
+npm run build -> 32 modules transformed, built in 218ms
+                 dist/index.html 0.47 kB, JS 228.40 kB (gzip 71.29 kB)
+npm run lint  -> 0 warnings, 0 errors (18 files)
+npm run dev   -> VITE v8.4.6 ready in 237 ms, http://localhost:5173/
+  GET / -> 200, <title>Student Management System</title>
+  GET /src/App.jsx -> 200
+  GET /src/components/EnquiryForm.jsx -> 200
+  GET /src/components/ClassLifecycleDemo.jsx -> 200
+  GET /src/components/StudentSearch.jsx -> 200
+  GET /src/utils/students.js -> 200
+  GET /src/utils/enquiry.js -> 200
