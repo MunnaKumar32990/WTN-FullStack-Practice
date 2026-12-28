@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="426" viewBox="0 0 920 426">
+<rect width="920" height="426" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 20 - NodeJS Basics (node hello.js)</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">$ node hello.js</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3">Hello, Munna Kumar! Welcome to NodeJS.</text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3">Node version: v24.22.1</text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">Platform: linux (x64)</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">Subjects: Java, Spring Boot, React, NodeJS</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">Subjects (upper case): JAVA, SPRING BOOT, REACT, NODEJS</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">Script reached the end - the timer is still pending.</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3">Timer finished after 500 ms (event loop at work).</text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3">The timer line prints last: setTimeout is asynchronous and</text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">the event loop runs its callback after the script finishes.</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="582" viewBox="0 0 920 582">
+<rect width="920" height="582" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 20 - Nested and Dynamic Routing</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">Route tree in src/App.jsx (inside the Layout route):</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3">  /students            StudentsLayout (protected)</text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">    (index)            StudentListPage - search + cards</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">    new                NewStudentPage - registration form</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">    :id                StudentDetailPage - useParams lookup</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">  /courses             CoursesLayout</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3">    (index)            CourseListPage</text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3">    :courseId          CourseDetailPage</text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">StudentsLayout shares the records with nested pages through</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">the Outlet context; cards link to /students/:id and</text>
+<text x="36" y="422" font-family="monospace" font-size="16" fill="#e6edf3">/courses/:courseId. Breadcrumbs: Home / Students / Priya Nair.</text>
+<text x="36" y="448" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="474" font-family="monospace" font-size="16" fill="#e6edf3">Lookup logic (Node): findStudentById &#x27;3&#x27; -&gt; Priya Nair,</text>
+<text x="36" y="500" font-family="monospace" font-size="16" fill="#e6edf3">&#x27;9999&#x27; and &#x27;abc&#x27; -&gt; undefined (not-found page).</text>
+<text x="36" y="526" font-family="monospace" font-size="16" fill="#e6edf3">10/10 logic cases passed.</text>
+</svg>

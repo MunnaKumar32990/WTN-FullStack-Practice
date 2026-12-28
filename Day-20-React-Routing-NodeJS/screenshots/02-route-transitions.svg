@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="634" viewBox="0 0 920 634">
+<rect width="920" height="634" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 20 - Route Transitions</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">Layout wraps the Outlet in a div keyed by pathname:</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3">  const location = useLocation()</text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">  &lt;div key={location.pathname} className=&quot;page-transition&quot;&gt;</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">    &lt;Outlet /&gt;</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">  &lt;/div&gt;</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3">App.css animates the fresh wrapper on every navigation:</text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3">  .page-transition { animation: page-enter 320ms ease-out; }</text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">  @keyframes page-enter {</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">    from { opacity: 0; transform: translateY(10px); }</text>
+<text x="36" y="422" font-family="monospace" font-size="16" fill="#e6edf3">    to   { opacity: 1; transform: translateY(0); }</text>
+<text x="36" y="448" font-family="monospace" font-size="16" fill="#e6edf3">  }</text>
+<text x="36" y="474" font-family="monospace" font-size="16" fill="#e6edf3">  @media (prefers-reduced-motion: reduce) {</text>
+<text x="36" y="500" font-family="monospace" font-size="16" fill="#e6edf3">    .page-transition { animation: none; }</text>
+<text x="36" y="526" font-family="monospace" font-size="16" fill="#e6edf3">  }</text>
+<text x="36" y="552" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="578" font-family="monospace" font-size="16" fill="#e6edf3">Header and footer stay still; only page content animates.</text>
+</svg>

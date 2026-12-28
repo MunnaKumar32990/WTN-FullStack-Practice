@@ -1,0 +1,11 @@
+{
+  "name": "student-node-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Basic NodeJS HTTP server for the Student Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "hello": "node hello.js"
+  }
+}

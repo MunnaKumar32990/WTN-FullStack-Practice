@@ -1,0 +1,81 @@
+Day 20 - Routing Transitions and NodeJS - run log
+
+Environment: Node v24.22.1, npm 10.9.4, Vite v8.4.6, React 19,
+react-router-dom 7.18.8
+
+Logic (src/utils, run with Node):
+  findStudentById "3"    -> Priya Nair
+  findStudentById "9999" -> undefined (not-found page)
+  findStudentById "abc"  -> undefined
+  findStudentById "2.5"  -> undefined
+  findCourseById "3"     -> React
+  findCourseById "99"    -> undefined
+  filter "pri"           -> [Priya Nair]
+  valid registration     -> no errors
+  blank registration     -> 4 errors
+  marks "150"            -> Marks must be between 0 and 100.
+  10/10 cases passed
+
+Routing in the app:
+  /students          -> StudentsLayout (protected) + index
+                        StudentListPage, search and cards
+  /students/new      -> NewStudentPage registration form,
+                        declared before :id
+  /students/:id      -> StudentDetailPage, useParams lookup,
+                        breadcrumbs and back link, invalid
+                        id shows Student not found
+  /courses           -> CoursesLayout + index CourseListPage
+  /courses/:courseId -> CourseDetailPage, invalid id shows
+                        Course not found
+  Transition         -> Layout wrapper keyed by pathname,
+                        320ms fade-and-rise CSS animation,
+                        disabled under prefers-reduced-motion
+
+NodeJS basics (node-server/hello.js):
+  $ node hello.js
+  Hello, Munna Kumar! Welcome to NodeJS.
+  Node version: v24.22.1
+  Platform: linux (x64)
+  Subjects: Java, Spring Boot, React, NodeJS
+  Subjects (upper case): JAVA, SPRING BOOT, REACT, NODEJS
+  Script reached the end - the timer is still pending.
+  Timer finished after 500 ms (event loop at work).
+
+Node HTTP server (node-server/server.js, port 5000):
+  GET /                  -> 200 text/plain, route list
+  GET /api/students      -> 200 JSON array, 5 students
+  GET /api/students/3    -> 200 {"id":3,"name":"Priya Nair",
+                            "department":"CSE",
+                            "email":"priya@example.com",
+                            "marks":95}
+  GET /api/students/9999 -> 404 {"error":"Student 9999 not found"}
+  GET /api/students/abc  -> 404 {"error":"Student abc not found"}
+  GET /api/courses       -> 200 JSON array, 6 courses
+  GET /api/courses/3     -> 200 {"id":3,"title":"React",...}
+  GET /api/courses/99    -> 404 {"error":"Course 99 not found"}
+  GET /nope              -> 404 {"error":"Route /nope not found"}
+  OPTIONS /api/students  -> 204, CORS preflight headers
+  POST /api/students     -> 405 Method not allowed
+  All responses carry Access-Control-Allow-Origin: *
+
+React app:
+  npm install   -> packages installed
+  npm run build -> 56 modules transformed, built in 466ms
+                   dist/index.html 0.47 kB,
+                   JS 277.87 kB (gzip 87.00 kB), CSS 6.54 kB
+  npm run lint  -> 0 warnings, 0 errors (35 files)
+  npm run dev   -> VITE v8.4.6 ready in 254 ms,
+                   http://localhost:5173/
+    GET /              -> 200, <title>Student Management System</title>
+    GET /students      -> 200 (dev server SPA fallback)
+    GET /students/3    -> 200
+    GET /students/new  -> 200
+    GET /students/9999 -> 200 (app shows Student not found)
+    GET /courses       -> 200
+    GET /courses/3     -> 200
+    GET /about         -> 200
+    GET /login         -> 200
+    GET /xyz           -> 200 (app shows the NotFound page)
+    GET /src/App.jsx   -> 200
+    GET /src/pages/StudentDetailPage.jsx -> 200
+    GET /src/pages/NewStudentPage.jsx    -> 200

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="556" viewBox="0 0 920 556">
+<rect width="920" height="556" rx="14" fill="#0d1117"/>
+<rect width="920" height="56" rx="14" fill="#161b22"/>
+<circle cx="30" cy="28" r="7" fill="#f85149"/><circle cx="54" cy="28" r="7" fill="#d29922"/><circle cx="78" cy="28" r="7" fill="#3fb950"/>
+<text x="104" y="35" font-family="sans-serif" font-size="18" font-weight="bold" fill="#e6edf3">Day 20 - Node HTTP Server (port 5000)</text>
+<text x="36" y="110" font-family="monospace" font-size="16" fill="#e6edf3">$ node server.js</text>
+<text x="36" y="136" font-family="monospace" font-size="16" fill="#e6edf3">Server running at http://localhost:5000/</text>
+<text x="36" y="162" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="188" font-family="monospace" font-size="16" fill="#e6edf3">GET /                  -&gt; 200 text/plain, route list</text>
+<text x="36" y="214" font-family="monospace" font-size="16" fill="#e6edf3">GET /api/students      -&gt; 200 JSON, 5 students</text>
+<text x="36" y="240" font-family="monospace" font-size="16" fill="#e6edf3">GET /api/students/3    -&gt; 200 {&quot;id&quot;:3,&quot;name&quot;:&quot;Priya Nair&quot;,...}</text>
+<text x="36" y="266" font-family="monospace" font-size="16" fill="#e6edf3">GET /api/students/9999 -&gt; 404 {&quot;error&quot;:&quot;Student 9999 not found&quot;}</text>
+<text x="36" y="292" font-family="monospace" font-size="16" fill="#e6edf3">GET /api/students/abc  -&gt; 404 {&quot;error&quot;:&quot;Student abc not found&quot;}</text>
+<text x="36" y="318" font-family="monospace" font-size="16" fill="#e6edf3">GET /api/courses       -&gt; 200 JSON, 6 courses</text>
+<text x="36" y="344" font-family="monospace" font-size="16" fill="#e6edf3">GET /api/courses/3     -&gt; 200 {&quot;id&quot;:3,&quot;title&quot;:&quot;React&quot;,...}</text>
+<text x="36" y="370" font-family="monospace" font-size="16" fill="#e6edf3">GET /api/courses/99    -&gt; 404 {&quot;error&quot;:&quot;Course 99 not found&quot;}</text>
+<text x="36" y="396" font-family="monospace" font-size="16" fill="#e6edf3">GET /nope              -&gt; 404 {&quot;error&quot;:&quot;Route /nope not found&quot;}</text>
+<text x="36" y="422" font-family="monospace" font-size="16" fill="#e6edf3">OPTIONS /api/students  -&gt; 204, CORS preflight answered</text>
+<text x="36" y="448" font-family="monospace" font-size="16" fill="#e6edf3">POST /api/students     -&gt; 405 Method not allowed</text>
+<text x="36" y="474" font-family="monospace" font-size="16" fill="#e6edf3"></text>
+<text x="36" y="500" font-family="monospace" font-size="16" fill="#e6edf3">Every response carries Access-Control-Allow-Origin: *</text>
+</svg>
